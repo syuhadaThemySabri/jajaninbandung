@@ -20,7 +20,13 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/roti-sidodadi/20261018_111948.webp"
+    alt: "Dokumentasi Roti Sidodadi (1)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:
