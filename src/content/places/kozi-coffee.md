@@ -21,7 +21,43 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/kozi-coffee/20260601_124015.webp"
+    alt: "Dokumentasi Kozi Coffee (1)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kozi-coffee/20260601_124019.webp"
+    alt: "Dokumentasi Kozi Coffee (2)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kozi-coffee/20260601_124031.webp"
+    alt: "Dokumentasi Kozi Coffee (3)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kozi-coffee/20261108_141454.webp"
+    alt: "Dokumentasi Kozi Coffee (4)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kozi-coffee/20261108_141459.webp"
+    alt: "Dokumentasi Kozi Coffee (5)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kozi-coffee/20261108_141506.webp"
+    alt: "Dokumentasi Kozi Coffee (6)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kozi-coffee/20261108_141527.webp"
+    alt: "Dokumentasi Kozi Coffee (7)"
+    width: 1024
+    height: 1024
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

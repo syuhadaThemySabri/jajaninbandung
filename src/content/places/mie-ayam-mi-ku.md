@@ -20,7 +20,18 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/mie-ayam-mi-ku/20261126_121304.webp"
+    alt: "Dokumentasi Mie Ayam Mi-ku Bagusrangin (1)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-ayam-mi-ku/20261126_121307.webp"
+    alt: "Dokumentasi Mie Ayam Mi-ku Bagusrangin (2)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

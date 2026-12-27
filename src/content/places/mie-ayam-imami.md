@@ -20,7 +20,23 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/mie-ayam-imami/20260917_115623.webp"
+    alt: "Dokumentasi Mie Ayam Imami (1)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-ayam-imami/20260917_115635.webp"
+    alt: "Dokumentasi Mie Ayam Imami (2)"
+    width: 1200
+    height: 1600
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-ayam-imami/20260917_115640.webp"
+    alt: "Dokumentasi Mie Ayam Imami (3)"
+    width: 1200
+    height: 1600
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

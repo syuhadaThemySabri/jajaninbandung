@@ -20,7 +20,38 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115605.webp"
+    alt: "Dokumentasi Mie Baso Urat Oboy (1)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115610.webp"
+    alt: "Dokumentasi Mie Baso Urat Oboy (2)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115615.webp"
+    alt: "Dokumentasi Mie Baso Urat Oboy (3)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115620.webp"
+    alt: "Dokumentasi Mie Baso Urat Oboy (4)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_120812.webp"
+    alt: "Dokumentasi Mie Baso Urat Oboy (5)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_120824.webp"
+    alt: "Dokumentasi Mie Baso Urat Oboy (6)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

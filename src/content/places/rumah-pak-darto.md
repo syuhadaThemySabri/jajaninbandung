@@ -1,0 +1,34 @@
+---
+id: "rumah-pak-darto"
+name: "Rumah Pak Darto"
+category: "mie-miean"
+classificationStatus: "owner_confirmed"
+foodTypes: []
+tags: []
+area:
+  - "Dipatiukur & Sekeloa"
+proposedArea:
+  - "Dipatiukur & Sekeloa"
+district: "Coblong"
+cityOrRegency: "Kota Bandung"
+locationNoteRaw: "Jalan Sekeloa, Lebak Gede, Coblong, Kota Bandung"
+addressText: "Jalan Sekeloa, Lebak Gede, Coblong, Kota Bandung"
+hasMultipleBranches: false
+mapsLinks:
+  - url: "https://maps.app.goo.gl/YufsSSE2PcBeCHzb8"
+    verified: true
+locationStatus: "verified"
+visited: true
+longReviewStatus: "none"
+photos: []
+featured: false
+contentStatus: "published"
+sourceTrace:
+  sourceFile: "OWNER_ADDITION"
+  sourceSection: "Tambahan pemilik proyek (2026-12-27)"
+  sourceIndex: 11
+  sourceLine: null
+  rawLine: "Rumah Pak Darto / mie-miean / https://maps.app.goo.gl/YufsSSE2PcBeCHzb8"
+sourceNotes:
+  - "Ditambahkan pemilik proyek (2026-12-27) dengan tautan Google Maps terverifikasi."
+---

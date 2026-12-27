@@ -27,6 +27,7 @@ interface Props {
 
 const { place, allPublished } = Astro.props;
 const { data } = place;
+const videos = data.videos ?? [];
 const { Content } = await render(place);
 
 const category = categories.find((item) => item.id === data.category);
@@ -121,29 +122,56 @@ const locationSummary =
           </section>
         )}
 
-        {data.photos.length > 0 && (
+        {(data.photos.length > 0 || videos.length > 0) && (
           <section class="detail-photos" aria-labelledby="judul-foto">
-            <h2 id="judul-foto" class="sub-heading">Foto Kunjungan</h2>
-            <ul class="photo-grid">
-              {data.photos.map((photo) => (
-                <li>
-                  <figure class="photo-figure">
-                    <img
-                      src={photo.src}
-                      alt={photo.alt}
-                      width="800"
-                      height="500"
-                      loading="lazy"
-                      decoding="async"
-                      class="detail-photo"
-                    />
-                    {photo.attribution && (
-                      <figcaption class="photo-caption">{photo.attribution}</figcaption>
-                    )}
-                  </figure>
-                </li>
-              ))}
-            </ul>
+            <h2 id="judul-foto" class="sub-heading">Dokumentasi Foto & Video</h2>
+            {data.photos.length > 0 && (
+              <ul class="photo-grid">
+                {data.photos.map((photo) => (
+                  <li>
+                    <figure class="photo-figure">
+                      <img
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={photo.width ?? 1200}
+                        height={photo.height ?? 900}
+                        loading="lazy"
+                        decoding="async"
+                        class="detail-photo"
+                      />
+                      {photo.attribution && (
+                        <figcaption class="photo-caption">{photo.attribution}</figcaption>
+                      )}
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {videos.length > 0 && (
+              <ul class="video-grid" aria-label="Dokumentasi video">
+                {videos.map((video, idx) => (
+                  <li>
+                    <figure class="photo-figure">
+                      <video
+                        src={video.src}
+                        controls
+                        playsinline
+                        preload="metadata"
+                        width={video.width ?? 720}
+                        height={video.height ?? 1280}
+                        class="detail-video"
+                        aria-label={video.title ?? `Video dokumentasi ${data.name} ${idx + 1}`}
+                      ></video>
+                      {(video.title || video.attribution) && (
+                        <figcaption class="photo-caption">
+                          {video.title ?? video.attribution}
+                        </figcaption>
+                      )}
+                    </figure>
+                  </li>
+                ))}
+              </ul>
+            )}
           </section>
         )}
       </div>
@@ -360,8 +388,24 @@ const locationSummary =
   .detail-photo {
     display: block;
     width: 100%;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+  }
+
+  .video-grid {
+    list-style: none;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+
+  .detail-video {
+    display: block;
+    width: 100%;
+    max-height: 28rem;
+    background-color: var(--bg-surface);
   }
 
   .photo-caption {
@@ -425,6 +469,7 @@ const locationSummary =
 
   @media (min-width: 40rem) {
     .photo-grid,
+    .video-grid,
     .related-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }

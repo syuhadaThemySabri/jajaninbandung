@@ -156,3 +156,12 @@ Aksi selesai:
 - Membuat watcher real-time `scripts/watch_place_folders.mjs` (`npm run watch:folders`) yang memantau `src/content/places/` dan `data/kuliner_bandung_maps_crosscheck.xlsx` agar folder baru langsung dibuat sesaat setelah tempat baru ditambahkan.
 - Meningkatkan `scripts/sync_from_excel.py` untuk mendukung penambahan tempat baru (auto-slug) sekaligus otomatis memanggil `sync_place_folders.mjs`, serta mengaitkan `predev` & `prebuild` di `package.json`.
 - Memverifikasi `npm run sync:folders`, `npm run verify:places`, `npm run build`, dan `npm run audit:site` lalu commit & push ke `origin/main`.
+
+
+## 2026-12-27: Tambah 14 tempat baru (total 85), ubah label kategori & top bar, dan optimasi 88 foto + 5 video
+Aksi selesai:
+- Menelusuri 14 tautan Google Maps baru pemilik (termasuk entri pertama di `Kota Cimahi` yaitu `Toko Kopi Pasar Atas` dan `Lembang & Sersan Bajuri` yaitu `Sedjawat Coffee and Space`), membuat 14 file listing baru di `src/content/places/` (total 85 tempat, seluruhnya `published`), serta membuat 14 folder dokumentasi baru di `dokumentasi/<slug>/`.
+- Memperbarui nama Kategori 1 (`mie-miean`) menjadi `Mie dan Bakso` dan Kategori 2 (`bakso-baso-tahu`) menjadi `Baso Tahu dan Batagor` di `src/data/categories.ts`, serta mengubah menu top bar `9 Kategori` menjadi `Kategori` di `src/components/SiteHeader.astro`.
+- Menambahkan dukungan `videos` di `src/data/schemas.ts` dan galeri foto & video di `src/pages/tempat/[slug].astro`, serta mengecualikan file mentah `dokumentasi/*/foto/*` (selain `.gitkeep`) di `.gitignore`.
+- Membangun dan menjalankan `scripts/optimize_media.mjs` (`npm run optimize:media`) memakai `ffmpeg`: mengonversi 88 foto mentah (`.heic`/`.jpg`) menjadi WebP tajam (maks 1600px, quality 84) dan 5 video `.mp4` menjadi H.264 MP4 HD (CRF 24, `+faststart`, AAC 96k), menyusutkan ukuran total dari **755.75 MB menjadi 28.72 MB (hemat 96.2%)** sekaligus mendaftarkannya otomatis ke 14 file tempat.
+- Menjalankan `npm run verify:places`, `npm run build`, dan `npm run audit:site` lalu commit & push ke `origin/main`.

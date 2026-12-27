@@ -26,6 +26,16 @@ export const mapsLinkSchema = z.object({
 export const photoSchema = z.object({
   src: z.string().trim().min(1, 'Path foto tidak boleh kosong.'),
   alt: z.string().trim().min(1, 'Alt text foto wajib diisi secara jujur.'),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
+  attribution: z.string().trim().min(1).optional(),
+});
+
+export const videoSchema = z.object({
+  src: z.string().trim().min(1, 'Path video tidak boleh kosong.'),
+  title: z.string().trim().min(1).optional(),
+  width: z.number().int().positive().optional(),
+  height: z.number().int().positive().optional(),
   attribution: z.string().trim().min(1).optional(),
 });
 
@@ -66,6 +76,7 @@ export const placeSchema = z
       .default('none'),
     storySlug: z.string().regex(SLUG_REGEX).optional(),
     photos: z.array(photoSchema).default([]),
+    videos: z.array(videoSchema).default([]),
     featured: z.boolean().default(false),
     contentStatus: z.enum(['draft', 'needs_review', 'published']),
     sourceTrace: sourceTraceSchema,

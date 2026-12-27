@@ -20,7 +20,53 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/kinterra-space/20260414_111207.webp"
+    alt: "Dokumentasi Kinterra Coffee & Space (1)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kinterra-space/20260414_111251.webp"
+    alt: "Dokumentasi Kinterra Coffee & Space (2)"
+    width: 1024
+    height: 1024
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kinterra-space/20260414_111317.webp"
+    alt: "Dokumentasi Kinterra Coffee & Space (3)"
+    width: 1024
+    height: 1024
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kinterra-space/20260414_122401.webp"
+    alt: "Dokumentasi Kinterra Coffee & Space (4)"
+    width: 1024
+    height: 1024
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kinterra-space/20260414_125925.webp"
+    alt: "Dokumentasi Kinterra Coffee & Space (5)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kinterra-space/20260414_130000.webp"
+    alt: "Dokumentasi Kinterra Coffee & Space (6)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kinterra-space/20260414_130019.webp"
+    alt: "Dokumentasi Kinterra Coffee & Space (7)"
+    width: 1024
+    height: 1024
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kinterra-space/20260414_130026.webp"
+    alt: "Dokumentasi Kinterra Coffee & Space (8)"
+    width: 1024
+    height: 1024
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kinterra-space/20260414_130031.webp"
+    alt: "Dokumentasi Kinterra Coffee & Space (9)"
+    width: 1024
+    height: 1024
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

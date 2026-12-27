@@ -1,6 +1,6 @@
 # PROJECT_STATE
 
-Terakhir diperbarui: 2026-12-22
+Terakhir diperbarui: 2026-12-27
 
 ## Identitas
 - Proyek: **Jajanin Bandung** — direktori kuliner personal Bandung Raya (`src/data/site.ts`, resmi ditetapkan di `D-025`).
@@ -30,20 +30,21 @@ Terakhir diperbarui: 2026-12-22
 - `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`, `.github/workflows/deploy.yml`.
 - `src/content.config.ts`: definisi koleksi `places` dan `stories`.
 - `src/data/`: `site.ts`, `categories.ts`, `tags.ts`, `schemas.ts`, `validatePlaces.ts`.
-- `src/content/places/`: 71 file Markdown (`<id>.md`): **71 `published`** (**68 `verified`** dengan titik Google Maps + `addressText` sesuai `D-023`, dan **3 `unverified`** dengan pengecualian `allowPublishWithoutMaps: true` sesuai `D-024`), tersebar di **17 area populer**, seluruhnya `visited: true`, 5 tertaut ke `storySlug`, 4 memuat `personalRating` eksplisit.
+- `src/content/places/`: 85 file Markdown (`<id>.md`): **85 `published`** (**82 `verified`** dengan titik Google Maps + `addressText` sesuai `D-023`, dan **3 `unverified`** dengan pengecualian `allowPublishWithoutMaps: true` sesuai `D-024`), tersebar di **19 area populer**, 14 tempat memuat galeri foto/video teroptimasi (`public/images/places/`).
 - `src/content/stories/`: 5 artikel cerita panjang (`mie-123.md`, `bakmi-aseu.md`, `tsukamie-noodle-bar.md`, `mie-baso-pangsit-miskam.md`, `mie-baso-bintang-avon.md`) berstatus `published`.
 - `src/components/`: `SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`.
 - `src/layouts/BaseLayout.astro`, `src/styles/global.css`.
 - `src/pages/`: `index.astro`, `direktori.astro`, `cerita/index.astro`, `cerita/[slug].astro` (5 rute statis), `kategori/[id].astro` (9 rute statis), `tempat/[slug].astro` (otomatis terbit untuk listing `published`), `tentang.astro`, `sitemap.xml.ts`, `komponen.astro` (`noindex`), `404.astro`.
 - `public/`: `favicon.svg`, `robots.txt`, `.nojekyll`.
-- `dokumentasi/`: 71 folder khusus per tempat (`dokumentasi/<slug>/foto/` dan `dokumentasi/<slug>/review.md`) yang tersinkron otomatis lewat `scripts/sync_place_folders.mjs` (`predev`, `prebuild`, `sync:excel`, `watch:folders`).
-- `scripts/`: `sprint0_build_inventory.py`, `sprint0_verify_inventory.py`, `sprint2_migrate_places.py`, `sprint2_verify_migration.mjs`, `export_maps_workbook.py`, `sync_from_excel.py`, `apply_resolved_areas.py`, `sync_place_folders.mjs`, `watch_place_folders.mjs`, `verify_places.mjs`, `sprint7_audit.mjs`.
+- `dokumentasi/`: 85 folder khusus per tempat (`dokumentasi/<slug>/foto/` dan `dokumentasi/<slug>/review.md`); file mentah di `foto/` diabaikan `.gitignore`, sementara hasil optimasi (`npm run optimize:media`) disimpan di `public/images/places/`.
+- `scripts/`: `sprint0_build_inventory.py`, `sprint0_verify_inventory.py`, `sprint2_migrate_places.py`, `sprint2_verify_migration.mjs`, `export_maps_workbook.py`, `sync_from_excel.py`, `apply_resolved_areas.py`, `sync_place_folders.mjs`, `optimize_media.mjs`, `watch_place_folders.mjs`, `verify_places.mjs`, `sprint7_audit.mjs`.
 - `docs/`: `PROJECT_PLAN.md`, `DESIGN.md`, `DATA_AUDIT.md`, `OPEN_QUESTIONS.md`.
 
 ## Fakta terverifikasi
-- `npm run verify:places` -> OK (71 file valid: 71 published, 0 needs_review, 68 URL Google Maps unik).
-- `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints`; membangun **91 halaman HTML** + `/sitemap.xml`.
-- `npm run audit:site` -> `Audit Sprint 7 OK`: **91 halaman HTML valid**, 89 URL di `sitemap.xml`, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link.
+- `npm run optimize:media` -> 88 foto WebP + 5 video MP4 pada 14 tempat (`755.75 MB -> 28.72 MB`, hemat `96.2%`).
+- `npm run verify:places` -> OK (85 file valid: 85 published, 0 needs_review, 82 URL Google Maps unik).
+- `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints` (34 file); membangun **105 halaman HTML** + `/sitemap.xml`.
+- `npm run audit:site` -> `Audit Sprint 7 OK`: **105 halaman HTML valid**, **3.288 tautan/aset internal utuh**, 103 URL di `sitemap.xml`, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link.
 
 ## Isu dan pertanyaan terbuka
 - Lihat `docs/OPEN_QUESTIONS.md` bagian Masih terbuka (4 butir, tidak memblokir Sprint 4). Pengisian `mapsLinks` dapat ditahan sementara dan dicicil saat pemilik siap mempublikasikan listing (`D-021`).

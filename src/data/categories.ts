@@ -23,13 +23,13 @@ export const categories: readonly CategoryItem[] = [
   {
     id: 'mie-miean',
     indexLabel: '01',
-    name: 'Mie-Miean',
-    scopeDescription: 'Mie ayam, bakmi, yamin, mie baso, lomie, ramen, sampe cuanki. Kategori paling rame di daftar gue.',
+    name: 'Mie dan Bakso',
+    scopeDescription: 'Mie ayam, bakmi, yamin, mie baso, lomie, ramen, pho, sampe cuanki. Kategori paling rame di daftar gue.',
   },
   {
     id: 'bakso-baso-tahu',
     indexLabel: '02',
-    name: 'Bakso, Baso Tahu & Kawan-Kawan',
+    name: 'Baso Tahu dan Batagor',
     scopeDescription: 'Baso tahu sama batagor langganan, dari yang di pinggir jalan sampe yang cabangnya udah banyak.',
   },
   {

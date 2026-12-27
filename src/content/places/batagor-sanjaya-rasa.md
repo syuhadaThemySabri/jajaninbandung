@@ -20,7 +20,13 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/batagor-sanjaya-rasa/20261015_102523.webp"
+    alt: "Dokumentasi Batagor Sanjaya Rasa (1)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

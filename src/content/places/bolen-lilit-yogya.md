@@ -20,7 +20,28 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/bolen-lilit-yogya/20260425_133515.webp"
+    alt: "Dokumentasi Bolen Lilit Yogya (1)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/bolen-lilit-yogya/20260425_133526.webp"
+    alt: "Dokumentasi Bolen Lilit Yogya (2)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/bolen-lilit-yogya/20260425_133603.webp"
+    alt: "Dokumentasi Bolen Lilit Yogya (3)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/bolen-lilit-yogya/20260425_133617.webp"
+    alt: "Dokumentasi Bolen Lilit Yogya (4)"
+    width: 512
+    height: 512
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

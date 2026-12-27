@@ -20,7 +20,28 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/dreezel-coffee/20260326_174221.webp"
+    alt: "Dokumentasi Dreezel Coffee (1)"
+    width: 1200
+    height: 1600
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/dreezel-coffee/20260326_174227.webp"
+    alt: "Dokumentasi Dreezel Coffee (2)"
+    width: 1200
+    height: 1600
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/dreezel-coffee/20260326_174244.webp"
+    alt: "Dokumentasi Dreezel Coffee (3)"
+    width: 1200
+    height: 1600
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/dreezel-coffee/20260326_174255.webp"
+    alt: "Dokumentasi Dreezel Coffee (4)"
+    width: 1200
+    height: 1600
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

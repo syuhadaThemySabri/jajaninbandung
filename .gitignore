@@ -26,6 +26,10 @@ pnpm-debug.log*
 __pycache__/
 *.pyc
 
+# Raw unoptimized media originals in dokumentasi/ stay local (optimized files live in public/images/places/)
+dokumentasi/*/foto/*
+!dokumentasi/*/foto/.gitkeep
+
 # OS files
 .DS_Store
 Thumbs.db

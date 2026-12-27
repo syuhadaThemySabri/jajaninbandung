@@ -19,7 +19,6 @@ const ROOT = path.resolve(__dirname, '..');
 const PLACES_DIR = path.join(ROOT, 'src', 'content', 'places');
 const STORIES_DIR = path.join(ROOT, 'src', 'content', 'stories');
 const DOCS_MEDIA_DIR = path.join(ROOT, 'dokumentasi');
-const PUBLIC_PLACES_IMG_DIR = path.join(ROOT, 'public', 'images', 'places');
 
 const IMAGE_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif']);
 
@@ -118,20 +117,8 @@ export function syncAllPlaceFolders() {
       fs.writeFileSync(gitkeep, '', 'utf-8');
     }
 
-    if (imageFiles.length > 0) {
-      const pubTarget = path.join(PUBLIC_PLACES_IMG_DIR, slug);
-      fs.mkdirSync(pubTarget, { recursive: true });
-      for (const img of imageFiles) {
-        const src = path.join(fotoDir, img.name);
-        const dest = path.join(pubTarget, img.name);
-        const srcStat = fs.statSync(src);
-        const needCopy = !fs.existsSync(dest) || srcStat.mtimeMs > fs.statSync(dest).mtimeMs;
-        if (needCopy) {
-          fs.copyFileSync(src, dest);
-          syncedPhotos += 1;
-        }
-      }
-    }
+    // Catatan: penyalinan & optimasi foto/video ke public/images/places/ ditangani oleh `npm run optimize:media`
+    // agar file mentah berukuran besar (HEIC/JPG/MP4) tidak langsung masuk ke build GitHub Pages.
 
     // Buat review.md hanya jika belum ada (tidak pernah menimpa tulisan pemilik)
     if (!fs.existsSync(reviewFile)) {
