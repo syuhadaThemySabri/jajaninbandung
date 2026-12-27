@@ -25,6 +25,7 @@ export const mapsLinkSchema = z.object({
 
 export const photoSchema = z.object({
   src: z.string().trim().min(1, 'Path foto tidak boleh kosong.'),
+  thumb: z.string().trim().min(1).optional(),
   alt: z.string().trim().min(1, 'Alt text foto wajib diisi secara jujur.'),
   width: z.number().int().positive().optional(),
   height: z.number().int().positive().optional(),

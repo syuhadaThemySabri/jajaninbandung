@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PlaceCard from '../components/PlaceCard.astro';
 import SearchFilterBar from '../components/SearchFilterBar.astro';
 import StateNotice from '../components/StateNotice.astro';
-import TagBadge from '../components/TagBadge.astro';
 import { categories } from '../data/categories';
 import { siteConfig, withBase } from '../data/site';
 import { assertValidPlacesCollection, getPublishedPlaces } from '../data/validatePlaces';
@@ -25,23 +24,18 @@ const categoryLabels = Object.fromEntries(categories.map((cat) => [cat.id, cat.n
 
 <BaseLayout
   title={`Direktori Tempat Makan | ${siteConfig.siteTitle}`}
-  description="Daftar lengkap tempat makan, jajanan, dan kopi di Bandung Raya yang udah pernah gue cobain dan udah diverifikasi titik Google Maps-nya."
+  description="Daftar lengkap tempat makan, jajanan, dan kopi di Bandung Raya yang udah pernah gue cobain sendiri, lengkap dengan kategori, area populer, dan patokan lokasi."
 >
   <section class="directory-header container">
     <div class="directory-head-row">
       <div class="directory-head-copy">
-        <h1>Direktori Tempat Makan Bandung Raya</h1>
-        <p class="directory-lead">
-          Semua tempat yang muncul di sini beneran udah pernah gue cobain sendiri dan link Google Maps-nya udah gue cek manual. Lu bisa cari berdasarkan nama tempat, menu, atau patokan jalan, terus saring per kategori.
+        <p class="index-line mono" aria-label="Ringkasan direktori">
+          {publishedPlaces.length} Tempat · {categories.length} Kategori{verifiedAreas.length > 0 ? ` · ${verifiedAreas.length} Area` : ''}
         </p>
-      </div>
-
-      <div class="directory-badges" aria-label="Ringkasan direktori">
-        <TagBadge label={`${publishedPlaces.length} tempat tayang`} variant="kemangi" />
-        <TagBadge label={`${categories.length} kategori`} variant="neutral" />
-        {verifiedAreas.length > 0 && (
-          <TagBadge label={`${verifiedAreas.length} area populer`} variant="kunyit" />
-        )}
+        <h1>Direktori Kuliner Bandung Raya</h1>
+        <p class="directory-lead">
+          Semua tempat di sini beneran udah pernah gue cobain sendiri. Sebagian besar udah ada link Google Maps-nya; kalau belum ada pin, patokan jalannya gue tulis apa adanya.
+        </p>
       </div>
     </div>
 
@@ -135,9 +129,6 @@ const categoryLabels = Object.fromEntries(categories.map((cat) => [cat.id, cat.n
         >
           Reset Saringan
         </button>
-        <a slot="action" href={withBase('komponen/')} class="btn btn-secondary">
-          Liat Contoh Tampilan Kartu
-        </a>
       </StateNotice>
     )}
   </section>
@@ -175,37 +166,40 @@ const categoryLabels = Object.fromEntries(categories.map((cat) => [cat.id, cat.n
 
 <style>
   .directory-header {
-    padding-top: clamp(1.75rem, 4.5vw, 3.25rem);
-    padding-bottom: clamp(1.25rem, 3vw, 2rem);
+    padding-top: clamp(0.9rem, 2.5vw, 1.75rem);
+    padding-bottom: clamp(0.85rem, 2vw, 1.35rem);
   }
 
   .directory-head-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 1rem 1.5rem;
-    margin-bottom: 1.4rem;
+    margin-bottom: 0.75rem;
   }
 
   .directory-head-copy {
-    max-width: 44rem;
+    max-width: 46rem;
+  }
+
+  .index-line {
+    margin: 0 0 0.3rem;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--brand-kemangi);
+  }
+
+  .directory-head-copy h1 {
+    font-size: clamp(1.45rem, 1.25rem + 1vw, 2.15rem);
+    margin-bottom: 0.35rem;
   }
 
   .directory-lead {
+    font-size: 0.93rem;
+    line-height: 1.5;
     color: var(--ink-secondary);
     margin-bottom: 0;
   }
 
-  .directory-badges {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
   .directory-controls {
-    margin-top: 0.5rem;
+    margin-top: 0.25rem;
   }
 
   .directory-results {

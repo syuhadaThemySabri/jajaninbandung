@@ -4,7 +4,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import CategoryCard from '../components/CategoryCard.astro';
 import PlaceCard from '../components/PlaceCard.astro';
 import StateNotice from '../components/StateNotice.astro';
-import TagBadge from '../components/TagBadge.astro';
 import VerdictStrip from '../components/VerdictStrip.astro';
 import { categories } from '../data/categories';
 import { siteConfig, withBase } from '../data/site';
@@ -16,6 +15,13 @@ assertValidPlacesCollection(allPlaces);
 const publishedPlaces = getPublishedPlaces(allPlaces).sort((a, b) =>
   a.data.name.localeCompare(b.data.name, 'id')
 );
+const pendingCount = allPlaces.length - publishedPlaces.length;
+const verifiedMapsCount = publishedPlaces.filter((p) =>
+  p.data.mapsLinks.some((link) => link.verified)
+).length;
+const unverifiedPinCount = publishedPlaces.length - verifiedMapsCount;
+const verifiedAreasCount = new Set(publishedPlaces.flatMap((p) => p.data.area)).size;
+
 const publishedStories = (await getCollection('stories'))
   .filter((story) => story.data.contentStatus === 'published')
   .sort((a, b) => a.data.title.localeCompare(b.data.title, 'id'));
@@ -43,6 +49,9 @@ const { regions, pendingRegionNote } = siteConfig;
   <section id="pengantar" class="intro-section container">
     <div class="intro-grid">
       <div class="intro-main">
+        <p class="guide-index mono">
+          {publishedPlaces.length} Tempat &middot; {categories.length} Kategori &middot; {verifiedAreasCount} Area
+        </p>
         <h1>Daftar tempat makan di Bandung yang udah beneran gue cobain.</h1>
         <p class="intro-lead">
           Dari bakmi tendaan yang nyempil di dalam gang sampe tempat ngopi pagi, ini catatan makan pribadi gue biar lu punya patokan pas lagi main ke Bandung Raya.
@@ -91,25 +100,25 @@ const { regions, pendingRegionNote } = siteConfig;
       <aside id="status" class="status-sheet" aria-labelledby="judul-status">
         <h2 id="judul-status" class="status-heading">Kondisi Daftar Sekarang</h2>
         <p class="status-sub">
-          Halaman direktori dan saringan kategori udah siap jalan. Tempat yang udah beres dicek titik Google Maps-nya bakal langsung muncul otomatis.
+          Direktori, pencarian, dan saringan kategori udah siap dipakai. Daftar tempat, foto, sama cerita panjangnya terus gue update pelan-pelan.
         </p>
 
         <dl class="status-list">
           <div class="status-row">
             <dt>Tempat di daftar catatan</dt>
-            <dd>{allPlaces.length} tempat</dd>
+            <dd class="mono">{allPlaces.length} tempat</dd>
           </div>
           <div class="status-row">
             <dt>Pembagian kategori</dt>
-            <dd>{categories.length} kategori</dd>
+            <dd class="mono">{categories.length} kategori</dd>
           </div>
           <div class="status-row">
             <dt>Review panjang udah tayang</dt>
-            <dd>{longReviewCount} cerita</dd>
+            <dd class="mono">{longReviewCount} cerita</dd>
           </div>
           <div class="status-row">
-            <dt>Udah tayang lengkap</dt>
-            <dd>{publishedPlaces.length} tempat</dd>
+            <dt>Udah tayang di direktori</dt>
+            <dd class="mono">{publishedPlaces.length} tempat</dd>
           </div>
         </dl>
 
@@ -119,15 +128,28 @@ const { regions, pendingRegionNote } = siteConfig;
               Ke-{allPlaces.length} tempat yang udah pernah gue makan ini lagi gue cicil cek ulang link Google Maps-nya satu per satu, supaya lu ga nyasar ke titik peta hasil tebakan.
             </p>
           </StateNotice>
-        ) : (
+        ) : pendingCount > 0 ? (
           <StateNotice
             variant="empty"
-            title={`${publishedPlaces.length} tempat udah siap lu cek`}
+            title={`${publishedPlaces.length} dari ${allPlaces.length} tempat udah siap lu cek`}
             actionLabel="Buka Semua di Direktori"
             actionHref={withBase('direktori/')}
           >
             <p>
-              Sisanya masih gue cicil verifikasi titik Google Maps-nya sebelum dibuka ke publik.
+              Masih ada {pendingCount} tempat lagi yang lagi gue cicil verifikasi titik Google Maps-nya sebelum dibuka ke publik.
+            </p>
+          </StateNotice>
+        ) : (
+          <StateNotice
+            variant="empty"
+            title={`Semua ${publishedPlaces.length} tempat udah tayang`}
+            actionLabel="Buka Semua di Direktori"
+            actionHref={withBase('direktori/')}
+          >
+            <p>
+              Daftar ini terus gue perbarui pelan-pelan tiap ada tempat baru yang gue cobain, termasuk cicilan foto dan review panjangnya.{unverifiedPinCount > 0
+                ? ` Saat ini ${verifiedMapsCount} tempat udah punya titik Google Maps yang dicek manual dan ${unverifiedPinCount} tempat lawas pakai patokan catatan awal.`
+                : ''}
             </p>
           </StateNotice>
         )}
@@ -143,7 +165,7 @@ const { regions, pendingRegionNote } = siteConfig;
         <div>
           <h2 id="judul-pilihan">Tempat yang Udah Siap Lu Datengin</h2>
           <p class="section-desc">
-            Sebagian tempat dari daftar gue yang udah dicek titik Google Maps-nya dan resmi tayang di direktori.
+            Beberapa tempat pilihan dari daftar catatan gue di Bandung Raya yang udah siap lu cek detail, patokan jalan, dan link petanya.
           </p>
         </div>
         <a href={withBase('direktori/')} class="btn btn-secondary">
@@ -233,7 +255,7 @@ const { regions, pendingRegionNote } = siteConfig;
           Klik kategori di bawah buat buka halaman kategorinya langsung. Angka di tiap kartu nunjukin jumlah tempat yang ada di catatan gue.
         </p>
       </div>
-      <TagBadge label={`${allPlaces.length} tempat tercatat`} variant="kemangi" />
+      <p class="section-index mono">{allPlaces.length} Tempat &middot; {categories.length} Kategori</p>
     </div>
 
     <ol class="category-grid">
@@ -241,9 +263,11 @@ const { regions, pendingRegionNote } = siteConfig;
         const recorded = countByCategory.get(cat.id) ?? 0;
         const publishedCount = publishedByCategory.get(cat.id) ?? 0;
         const countLabel =
-          publishedPlaces.length > 0
-            ? `${publishedCount} tayang dari ${recorded} catatan`
-            : `${recorded} tempat di catatan`;
+          pendingCount === 0
+            ? `${publishedCount} tempat`
+            : publishedPlaces.length > 0
+              ? `${publishedCount} tayang dari ${recorded} catatan`
+              : `${recorded} tempat di catatan`;
 
         return (
           <li>
@@ -285,7 +309,7 @@ const { regions, pendingRegionNote } = siteConfig;
         <div class="principle-item">
           <dt>3. Titik Google Maps dicek manual</dt>
           <dd>
-            Sebelum sebuah tempat gue tayangin ke halaman publik, link petanya gue pastiin dulu bener, termasuk buat tempat yang cabangnya ada di beberapa titik.
+            Sebagian besar link Google Maps di sini gue cek manual dulu sesuai cabang yang pernah gue datengin. Buat beberapa tempat lawas yang belum ketemu pin petanya, gue cantumin jujur patokan catatan awalnya tanpa nebak-nebak.
           </dd>
         </div>
         <div class="principle-item">
@@ -311,6 +335,21 @@ const { regions, pendingRegionNote } = siteConfig;
     align-items: start;
   }
 
+  .guide-index,
+  .section-index {
+    margin: 0 0 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .section-index {
+    margin: 0;
+    padding-top: 0.35rem;
+  }
+
   .intro-lead {
     font-size: clamp(1.08rem, 1.02rem + 0.3vw, 1.22rem);
     font-weight: 500;
@@ -327,6 +366,7 @@ const { regions, pendingRegionNote } = siteConfig;
     background-color: var(--bg-surface);
     border: 1.5px solid var(--border-interactive);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
   }
 
   .hero-search-row {
@@ -350,6 +390,7 @@ const { regions, pendingRegionNote } = siteConfig;
     background-color: var(--bg-surface);
     border: 1.5px solid var(--border-interactive);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
     padding: clamp(1.25rem, 3vw, 1.75rem);
   }
 
@@ -375,7 +416,7 @@ const { regions, pendingRegionNote } = siteConfig;
     justify-content: space-between;
     gap: 1rem;
     padding-block: 0.55rem;
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px dashed var(--border-interactive);
   }
 
   .status-row dt {
@@ -385,8 +426,8 @@ const { regions, pendingRegionNote } = siteConfig;
 
   .status-row dd {
     margin: 0;
+    font-size: 0.92rem;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
@@ -422,9 +463,10 @@ const { regions, pendingRegionNote } = siteConfig;
     height: 100%;
     padding: 1.1rem 1.2rem;
     background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
+    border: 1.5px solid var(--border-interactive);
     border-top: 3px solid var(--brand-terracotta);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
   }
 
   .home-story-card h3 {
@@ -472,7 +514,7 @@ const { regions, pendingRegionNote } = siteConfig;
 
   .principle-item {
     padding-bottom: 1rem;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px dashed var(--border-interactive);
   }
 
   .principle-item:last-child {

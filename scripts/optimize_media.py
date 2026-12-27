@@ -74,6 +74,17 @@ def optimize_photo(src: Path, dest: Path, force: bool = False) -> dict:
     }
 
 
+def make_lead_thumbnail(full_webp: Path, thumb_dest: Path, force: bool = False) -> int:
+    needs_build = force or (not thumb_dest.exists()) or (full_webp.stat().st_mtime > thumb_dest.stat().st_mtime)
+    if needs_build:
+        with Image.open(full_webp) as im:
+            if im.mode not in ("RGB", "RGBA"):
+                im = im.convert("RGB")
+            thumb = ImageOps.fit(im, (320, 320), method=Image.LANCZOS, centering=(0.5, 0.45))
+            thumb.save(thumb_dest, "WEBP", quality=78, method=5)
+    return thumb_dest.stat().st_size
+
+
 def optimize_video(src: Path, dest: Path, force: bool = False) -> dict:
     needs_build = force or (not dest.exists()) or (src.stat().st_mtime > dest.stat().st_mtime)
     if needs_build:
@@ -100,6 +111,17 @@ def optimize_video(src: Path, dest: Path, force: bool = False) -> dict:
         "rawBytes": src.stat().st_size,
         "optBytes": dest.stat().st_size,
     }
+
+
+def make_lead_thumbnail(full_webp: Path, thumb_dest: Path, force: bool = False) -> int:
+    needs_build = force or (not thumb_dest.exists()) or (full_webp.stat().st_mtime > thumb_dest.stat().st_mtime)
+    if needs_build:
+        with Image.open(full_webp) as im:
+            if im.mode not in ("RGB", "RGBA"):
+                im = im.convert("RGB")
+            thumb = ImageOps.fit(im, (320, 320), method=Image.LANCZOS, centering=(0.5, 0.45))
+            thumb.save(thumb_dest, "WEBP", quality=78, method=5)
+    return thumb_dest.stat().st_size
 
 
 def update_place_media_frontmatter(md_path: Path, photos: list[dict], videos: list[dict]) -> None:
@@ -129,6 +151,8 @@ def update_place_media_frontmatter(md_path: Path, photos: list[dict], videos: li
         media_lines.append("photos:")
         for p in photos:
             media_lines.append(f"  - src: {json.dumps(p['src'], ensure_ascii=False)}")
+            if p.get("thumb"):
+                media_lines.append(f"    thumb: {json.dumps(p['thumb'], ensure_ascii=False)}")
             media_lines.append(f"    alt: {json.dumps(p['alt'], ensure_ascii=False)}")
             media_lines.append(f"    width: {p['width']}")
             media_lines.append(f"    height: {p['height']}")
@@ -183,15 +207,21 @@ def main() -> None:
         def proc_photo(args):
             idx, f = args
             out_name = f"{f.stem}.webp"
-            info = optimize_photo(f, out_dir / out_name, force=force)
+            full_dest = out_dir / out_name
+            info = optimize_photo(f, full_dest, force=force)
+            meta = {
+                "src": f"{BASE_PATH}/images/places/{slug}/{out_name}",
+                "alt": f"Dokumentasi {place_name} ({idx})",
+                "width": info["width"],
+                "height": info["height"],
+                "attribution": "Dokumentasi pribadi",
+            }
+            if idx == 1:
+                thumb_name = f"{f.stem}-thumb.webp"
+                make_lead_thumbnail(full_dest, out_dir / thumb_name, force=force)
+                meta["thumb"] = f"{BASE_PATH}/images/places/{slug}/{thumb_name}"
             return {
-                "meta": {
-                    "src": f"{BASE_PATH}/images/places/{slug}/{out_name}",
-                    "alt": f"Dokumentasi {place_name} ({idx})",
-                    "width": info["width"],
-                    "height": info["height"],
-                    "attribution": "Dokumentasi pribadi",
-                },
+                "meta": meta,
                 "raw": info["rawBytes"],
                 "opt": info["optBytes"],
             }

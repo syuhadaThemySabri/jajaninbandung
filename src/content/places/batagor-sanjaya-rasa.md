@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/batagor-sanjaya-rasa/20261015_102523.webp"
+    thumb: "/jajaninbandung/images/places/batagor-sanjaya-rasa/20261015_102523-thumb.webp"
     alt: "Dokumentasi Batagor Sanjaya Rasa (1)"
     width: 3060
     height: 4080

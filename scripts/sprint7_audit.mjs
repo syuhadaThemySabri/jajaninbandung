@@ -18,6 +18,7 @@ function walkFiles(dir, acc = []) {
 }
 
 assert(fs.existsSync(DIST), 'Folder dist/ belum ada. Jalankan npm run build terlebih dahulu.');
+assert(!fs.existsSync(path.join(DIST, 'komponen')), 'Halaman internal /komponen/ tidak boleh ikut ter-publish di dist/');
 assert(fs.existsSync(path.join(DIST, '.nojekyll')), 'dist/.nojekyll hilang');
 assert(fs.existsSync(path.join(DIST, 'robots.txt')), 'dist/robots.txt hilang');
 assert(fs.existsSync(path.join(DIST, 'sitemap.xml')), 'dist/sitemap.xml hilang');
@@ -52,6 +53,7 @@ for (const file of htmlFiles) {
 
   // 1. Copywriting & accessibility basics
   assert(!html.includes('\u2014'), `Karakter em dash ditemukan di ${relPath}`);
+  assert(!html.includes('/komponen/'), `Tautan internal ke /komponen/ masih ditemukan di ${relPath}`);
   assert(html.includes('<html lang="id"'), `Atribut lang="id" hilang di ${relPath}`);
   assert((html.match(/<h1\b/g) || []).length === 1, `Jumlah <h1> bukan 1 di ${relPath}`);
   for (const landmark of ['<header', '<nav', '<main', '<footer']) {

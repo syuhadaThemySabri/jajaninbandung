@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/bbq-mountain-boys-burger/20250821_165000.webp"
+    thumb: "/jajaninbandung/images/places/bbq-mountain-boys-burger/20250821_165000-thumb.webp"
     alt: "Dokumentasi BBQ Mountain Boys Burger (1)"
     width: 3060
     height: 4080

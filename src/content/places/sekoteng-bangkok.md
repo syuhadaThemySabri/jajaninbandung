@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/sekoteng-bangkok/20261108_190325.webp"
+    thumb: "/jajaninbandung/images/places/sekoteng-bangkok/20261108_190325-thumb.webp"
     alt: "Dokumentasi Sekoteng Bangkok (1)"
     width: 3060
     height: 4080

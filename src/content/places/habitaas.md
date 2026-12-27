@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/habitaas/20260616_164457.webp"
+    thumb: "/jajaninbandung/images/places/habitaas/20260616_164457-thumb.webp"
     alt: "Dokumentasi Habitaas (1)"
     width: 3060
     height: 4080

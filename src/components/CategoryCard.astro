@@ -12,7 +12,7 @@ const { category, countText, href } = Astro.props;
 
 <div class:list={['category-card', { 'is-linked': Boolean(href) }]}>
   <div class="category-top">
-    <span class="category-index" aria-hidden="true">{category.indexLabel}</span>
+    <span class="category-index mono" aria-hidden="true">{category.indexLabel}</span>
     <h3 class="category-name">
       {href ? (
         <a href={href} class="category-link">{category.name}</a>
@@ -24,7 +24,7 @@ const { category, countText, href } = Astro.props;
 
   <p class="category-scope">{category.scopeDescription}</p>
 
-  {countText && <p class="category-count">{countText}</p>}
+  {countText && <p class="category-count mono">{countText}</p>}
 </div>
 
 <style>
@@ -34,17 +34,18 @@ const { category, countText, href } = Astro.props;
     flex-direction: column;
     height: 100%;
     background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-top: 2px solid var(--ink-primary);
+    border: 1px solid var(--border-interactive);
+    border-top: 3px solid var(--ink-primary);
     border-radius: var(--radius-card);
-    padding: 1.15rem 1.25rem;
-    transition: border-color 140ms ease, box-shadow 140ms ease;
+    box-shadow: var(--shadow-hard);
+    padding: 1rem 1.1rem;
+    transition: border-color 140ms ease, box-shadow 140ms ease, transform 90ms ease;
   }
 
   .category-card.is-linked:hover {
-    border-color: var(--border-interactive);
+    border-color: var(--ink-primary);
     border-top-color: var(--brand-terracotta);
-    box-shadow: var(--shadow-elevated);
+    box-shadow: 3px 3px 0 var(--brand-terracotta);
   }
 
   .category-top {
@@ -55,10 +56,8 @@ const { category, countText, href } = Astro.props;
   }
 
   .category-index {
-    font-family: var(--font-body);
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    font-variant-numeric: tabular-nums;
     color: var(--brand-terracotta);
   }
 
@@ -93,11 +92,11 @@ const { category, countText, href } = Astro.props;
 
   .category-count {
     margin-bottom: 0;
-    padding-top: 0.55rem;
-    border-top: 1px solid var(--border-subtle);
-    font-size: 0.86rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border-strong);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
     color: var(--brand-kemangi);
   }
 </style>

@@ -21,6 +21,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/sedjawat-coffee-and-space/20261203_151255.webp"
+    thumb: "/jajaninbandung/images/places/sedjawat-coffee-and-space/20261203_151255-thumb.webp"
     alt: "Dokumentasi Sedjawat Coffee and Space (1)"
     width: 3060
     height: 4080

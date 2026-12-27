@@ -21,6 +21,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/toko-kopi-pasar-atas/20260612_141207.webp"
+    thumb: "/jajaninbandung/images/places/toko-kopi-pasar-atas/20260612_141207-thumb.webp"
     alt: "Dokumentasi Toko Kopi Pasar Atas (1)"
     width: 3060
     height: 4080

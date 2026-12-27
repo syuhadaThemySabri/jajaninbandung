@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /jajaninbandung/komponen/
 
 Sitemap: https://syuhadaThemySabri.github.io/jajaninbandung/sitemap.xml

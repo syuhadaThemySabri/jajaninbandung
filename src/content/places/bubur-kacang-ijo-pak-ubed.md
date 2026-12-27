@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/bubur-kacang-ijo-pak-ubed/20261122_194611.webp"
+    thumb: "/jajaninbandung/images/places/bubur-kacang-ijo-pak-ubed/20261122_194611-thumb.webp"
     alt: "Dokumentasi Bubur Kacang Ijo Pak Ubed (1)"
     width: 6120
     height: 8160

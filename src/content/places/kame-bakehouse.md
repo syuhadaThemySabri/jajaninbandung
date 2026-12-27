@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/kame-bakehouse/20261120_154101.webp"
+    thumb: "/jajaninbandung/images/places/kame-bakehouse/20261120_154101-thumb.webp"
     alt: "Dokumentasi Kame Bakehouse (1)"
     width: 3060
     height: 4080

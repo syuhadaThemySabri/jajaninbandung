@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/club-kebab/20261113_164344.webp"
+    thumb: "/jajaninbandung/images/places/club-kebab/20261113_164344-thumb.webp"
     alt: "Dokumentasi Club Kebab (1)"
     width: 3060
     height: 4080

@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/kinterra-space/20260414_111207.webp"
+    thumb: "/jajaninbandung/images/places/kinterra-space/20260414_111207-thumb.webp"
     alt: "Dokumentasi Kinterra Coffee & Space (1)"
     width: 3060
     height: 4080

@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/donat-bahagia/20260723_141717.webp"
+    thumb: "/jajaninbandung/images/places/donat-bahagia/20260723_141717-thumb.webp"
     alt: "Dokumentasi Donat Bahagia (1)"
     width: 3060
     height: 4080

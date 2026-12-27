@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/rumah-pak-darto/20260906_174211.webp"
+    thumb: "/jajaninbandung/images/places/rumah-pak-darto/20260906_174211-thumb.webp"
     alt: "Dokumentasi Rumah Pak Darto (1)"
     width: 6120
     height: 8160

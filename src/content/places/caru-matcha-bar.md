@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145759.webp"
+    thumb: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145759-thumb.webp"
     alt: "Dokumentasi Caru Matcha Bar (1)"
     width: 3060
     height: 4080

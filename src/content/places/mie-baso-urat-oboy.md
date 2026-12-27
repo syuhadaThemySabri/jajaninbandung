@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261031_124551.webp"
+    thumb: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261031_124551-thumb.webp"
     alt: "Dokumentasi Mie Baso Urat Oboy (1)"
     width: 3060
     height: 4080

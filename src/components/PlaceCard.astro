@@ -13,6 +13,7 @@ interface MapsLinkItem {
 
 interface PhotoItem {
   src: string;
+  thumb?: string;
   alt: string;
   width?: number;
   height?: number;
@@ -66,11 +67,13 @@ const {
 
 const categoryObj = categories.find((item) => item.id === categoryId);
 const categoryName = categoryObj?.name ?? categoryId;
+const categoryShort = categoryObj?.shortName ?? categoryName;
 const displayTags = tags.filter((t) => t !== 'ada-cerita');
 const leadPhoto = photos[0];
 const HeadingTag = headingLevel;
+const verifiedMaps = mapsLinks.filter((item) => item.verified);
 
-const tagLabels = tags.map((id) => tagRegistry.find((item) => item.id === id)?.label ?? id);
+const tagLabels = tags.map((tid) => tagRegistry.find((item) => item.id === tid)?.label ?? tid);
 
 const searchCorpus = [
   name,
@@ -86,45 +89,46 @@ const searchCorpus = [
 ---
 
 <article
-  class:list={['place-card', { 'has-story': hasStory }]}
+  class:list={['place-card', { 'has-story': hasStory, 'has-thumb': Boolean(leadPhoto) }]}
   data-place-card
   data-id={id}
   data-category={categoryId}
   data-area={area.join('|').toLowerCase()}
   data-search={searchCorpus}
 >
-  {leadPhoto && (
-    <div class="card-photo-wrap">
-      <img
-        src={leadPhoto.src}
-        alt={leadPhoto.alt}
-        width={leadPhoto.width ?? 640}
-        height={leadPhoto.height ?? 400}
-        loading="lazy"
-        decoding="async"
-        class="card-photo"
-      />
-    </div>
-  )}
-
   <div class="card-body">
-    <div class="card-top-meta">
-      <TagBadge label={categoryName} variant="kemangi" />
-      {hasStory && <TagBadge tagId="ada-cerita" variant="kunyit" />}
-      {previewBadge && <TagBadge label={previewBadge} variant="neutral" />}
-    </div>
+    <p class="card-kicker mono">
+      <span>{categoryShort}</span>
+      {area.length > 0 && <span class="kicker-area">{area[0]}</span>}
+      {previewBadge && <span class="kicker-preview">{previewBadge}</span>}
+    </p>
 
-    <HeadingTag class="card-title">
-      {detailHref ? (
-        <a href={detailHref} class="card-title-link">{name}</a>
-      ) : (
-        name
+    <div class="card-head">
+      <div class="card-head-text">
+        <HeadingTag class="card-title">
+          {detailHref ? (
+            <a href={detailHref} class="card-title-link">{name}</a>
+          ) : (
+            name
+          )}
+        </HeadingTag>
+        {foodTypes.length > 0 && (
+          <p class="card-food-types">Menu catatan: {foodTypes.join(', ')}</p>
+        )}
+      </div>
+
+      {leadPhoto && (
+        <img
+          src={leadPhoto.thumb ?? leadPhoto.src}
+          alt={leadPhoto.alt}
+          width="320"
+          height="320"
+          loading="lazy"
+          decoding="async"
+          class="card-thumb"
+        />
       )}
-    </HeadingTag>
-
-    {foodTypes.length > 0 && (
-      <p class="card-food-types">Menu catatan: {foodTypes.join(', ')}</p>
-    )}
+    </div>
 
     <LocationMeta
       area={area}
@@ -132,90 +136,119 @@ const searchCorpus = [
       locationNoteRaw={locationNoteRaw}
       locationStatus={locationStatus}
       hasMultipleBranches={hasMultipleBranches}
-      mapsLinks={mapsLinks}
+      mapsLinks={[]}
       compact={true}
     />
 
     {personalNote && <p class="card-note">{personalNote}</p>}
 
-    {(displayTags.length > 0 || detailHref || storyHref) && (
-      <div class="card-footer">
-        {displayTags.length > 0 && (
-          <ul class="card-tags" aria-label="Karakter tempat">
-            {displayTags.map((t) => (
-              <li><TagBadge tagId={t} /></li>
-            ))}
-          </ul>
+    {(hasStory || displayTags.length > 0 || verifiedMaps.length === 0) && (
+      <ul class="stamp-list" aria-label="Karakter tempat">
+        {hasStory && (
+          <li><TagBadge tagId="ada-cerita" variant="kunyit" /></li>
         )}
-
-        <div class="card-actions">
-          {storyHref && (
-            <a href={storyHref} class="btn btn-secondary card-detail-btn">
-              Baca Cerita
-            </a>
-          )}
-          {detailHref && (
-            <a href={detailHref} class="btn btn-secondary card-detail-btn">
-              Liat Detail Tempat
-            </a>
-          )}
-        </div>
-      </div>
+        {displayTags.map((t) => (
+          <li><TagBadge tagId={t} /></li>
+        ))}
+        {verifiedMaps.length === 0 && (
+          <li><TagBadge label="Titik peta belum dicek" variant="neutral" title="Lokasi dari catatan awal, belum ada link Google Maps terverifikasi" /></li>
+        )}
+      </ul>
     )}
 
     <VerdictStrip rating={personalRating} wouldRevisit={wouldRevisit} compact={true} />
+
+    {(verifiedMaps.length > 0 || detailHref || storyHref) && (
+      <div class="card-actions">
+        {verifiedMaps.map((m, idx) => (
+          <a
+            href={m.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary btn-sm"
+            aria-label={`Buka ${name}${m.label ? ` (${m.label})` : ''} di Google Maps, tab baru`}
+          >
+            {verifiedMaps.length > 1 ? (m.label ?? `Cabang ${idx + 1}`) : 'Google Maps'}
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))}
+        {storyHref && (
+          <a href={storyHref} class="btn btn-secondary btn-sm">Baca Cerita</a>
+        )}
+        {detailHref && (
+          <a href={detailHref} class="btn btn-secondary btn-sm">Detail</a>
+        )}
+      </div>
+    )}
   </div>
 </article>
 
 <style>
+  /* Kartu indeks buku saku: garis atas tegas, bayangan keras tipis, tinggi seragam di grid. */
   .place-card {
     display: flex;
     flex-direction: column;
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-top: 2px solid var(--ink-primary);
-    border-radius: var(--radius-card);
-    overflow: hidden;
-  }
-
-  /* Variasi hierarki kartu (R-14): tempat dengan cerita panjang memakai aksen garis atas terakota. */
-  .place-card.has-story {
-    border-top: 3px solid var(--brand-terracotta);
-  }
-
-  .card-photo-wrap {
-    aspect-ratio: 16 / 10;
-    width: 100%;
-    background-color: var(--bg-surface);
-    border-bottom: 1px solid var(--border-subtle);
-    overflow: hidden;
-  }
-
-  .card-photo {
-    width: 100%;
     height: 100%;
-    object-fit: cover;
-    display: block;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-interactive);
+    border-top: 3px solid var(--ink-primary);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
+  }
+
+  .place-card.has-story {
+    border-top-color: var(--brand-terracotta);
   }
 
   .card-body {
     display: flex;
     flex-direction: column;
-    gap: 0.7rem;
-    padding: 1.2rem 1.25rem;
+    gap: 0.6rem;
+    padding: 0.9rem 1rem 1rem;
     flex: 1;
   }
 
-  .card-top-meta {
+  .card-kicker {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
+    gap: 0.1rem 0.5rem;
+    margin: 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--brand-kemangi);
+  }
+
+  .kicker-area {
+    color: var(--ink-secondary);
+  }
+
+  .kicker-area::before {
+    content: '·';
+    margin-right: 0.5rem;
+  }
+
+  .kicker-preview {
+    color: var(--accent-kunyit);
+  }
+
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .card-head-text {
+    min-width: 0;
+    flex: 1;
   }
 
   .card-title {
     margin: 0;
-    font-size: clamp(1.18rem, 1.1rem + 0.35vw, 1.35rem);
+    font-size: clamp(1.15rem, 1.08rem + 0.35vw, 1.32rem);
+    overflow-wrap: anywhere;
   }
 
   .card-title-link {
@@ -229,49 +262,58 @@ const searchCorpus = [
     text-underline-offset: 0.18em;
   }
 
+  /* Thumbnail rasio seragam 1:1 agar kartu berfoto dan tanpa foto tetap sebanding tingginya. */
+  .card-thumb {
+    flex: 0 0 auto;
+    width: 4.75rem;
+    height: 4.75rem;
+    object-fit: cover;
+    border-radius: var(--radius-control);
+    border: 1px solid var(--border-interactive);
+    background-color: var(--bg-surface);
+  }
+
   .card-food-types {
-    margin: 0;
-    font-size: 0.92rem;
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--ink-primary);
   }
 
   .card-note {
     margin: 0;
-    padding-top: 0.55rem;
-    border-top: 1px dashed var(--border-subtle);
+    padding-top: 0.5rem;
+    border-top: 1px dashed var(--border-strong);
     color: var(--ink-primary);
-    font-size: 0.95rem;
+    font-size: 0.93rem;
   }
 
-  .card-footer {
-    margin-top: auto;
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--border-subtle);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.65rem;
-  }
-
-  .card-tags {
+  .stamp-list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-wrap: wrap;
-    gap: 0.4rem;
+    gap: 0.35rem;
   }
 
   .card-actions {
+    margin-top: auto;
+    padding-top: 0.7rem;
+    border-top: 1px dashed var(--border-strong);
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
 
-  .card-detail-btn {
-    font-size: 0.92rem;
-    padding: 0.5rem 0.95rem;
+  .card-actions :global(.btn) {
+    flex: 0 1 auto;
+  }
+
+  @media (min-width: 40rem) {
+    .card-thumb {
+      width: 5.25rem;
+      height: 5.25rem;
+    }
   }
 </style>

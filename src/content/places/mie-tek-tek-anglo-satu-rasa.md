@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/mie-tek-tek-anglo-satu-rasa/20261122_183642.webp"
+    thumb: "/jajaninbandung/images/places/mie-tek-tek-anglo-satu-rasa/20261122_183642-thumb.webp"
     alt: "Dokumentasi Mie Tek-tek Anglo Satu Rasa (1)"
     width: 3060
     height: 4080

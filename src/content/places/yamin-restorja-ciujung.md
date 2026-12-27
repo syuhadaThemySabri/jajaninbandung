@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/yamin-restorja-ciujung/20260723_133405.webp"
+    thumb: "/jajaninbandung/images/places/yamin-restorja-ciujung/20260723_133405-thumb.webp"
     alt: "Dokumentasi Yamin Restorja Ciujung (1)"
     width: 4080
     height: 3060

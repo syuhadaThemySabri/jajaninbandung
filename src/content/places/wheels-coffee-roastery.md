@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/wheels-coffee-roastery/20261220_113204.webp"
+    thumb: "/jajaninbandung/images/places/wheels-coffee-roastery/20261220_113204-thumb.webp"
     alt: "Dokumentasi Wheels Coffee Roasters (1)"
     width: 3060
     height: 4080

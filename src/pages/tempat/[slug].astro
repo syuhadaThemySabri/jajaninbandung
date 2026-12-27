@@ -1,5 +1,5 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LocationMeta from '../../components/LocationMeta.astro';
 import PlaceCard from '../../components/PlaceCard.astro';
@@ -33,6 +33,11 @@ const { Content } = await render(place);
 const category = categories.find((item) => item.id === data.category);
 const categoryName = category?.name ?? data.category;
 const hasBodyContent = Boolean(place.body && place.body.trim().length > 0);
+const hasVerifiedMaps = data.mapsLinks.some((link) => link.verified);
+const linkedStory =
+  data.longReviewStatus === 'published' && data.storySlug
+    ? await getEntry('stories', data.storySlug)
+    : undefined;
 const displayTags = data.tags.filter((tagId) => tagId !== 'ada-cerita');
 
 const relatedPlaces = allPublished
@@ -89,9 +94,19 @@ const locationSummary =
               <Content />
             </div>
           )}
-          {!data.personalNote && !hasBodyContent && (
+          {!data.personalNote && !hasBodyContent && linkedStory && (
+            <>
+              <p class="personal-note-lead">
+                Catatan lengkap soal tempat ini udah gue tulis di halaman Cerita:
+              </p>
+              <p class="concise-note">{linkedStory.data.summary}</p>
+            </>
+          )}
+          {!data.personalNote && !hasBodyContent && !linkedStory && (
             <p class="concise-note">
-              Tempat ini udah beneran pernah gue cobain, cuma catatan lengkapnya belum sempet gue tulis panjang lebar. Patokan lokasi dan link Google Maps-nya udah bisa langsung lu pakai di sebelah.
+              {hasVerifiedMaps
+                ? 'Tempat ini udah beneran pernah gue cobain, cuma catatan lengkapnya belum sempet gue tulis panjang lebar. Patokan jalan dan link Google Maps-nya udah bisa langsung lu cek di bagian Lokasi & Google Maps.'
+                : 'Tempat ini udah beneran pernah gue cobain, cuma catatan lengkapnya belum sempet gue tulis panjang lebar. Patokan lokasinya dari catatan awal bisa lu cek di bagian Patokan Lokasi.'}
             </p>
           )}
           {data.longReviewStatus === 'published' && data.storySlug && (
@@ -177,7 +192,9 @@ const locationSummary =
       </div>
 
       <aside class="location-card" aria-labelledby="judul-lokasi">
-        <h2 id="judul-lokasi" class="location-card-title">Lokasi & Google Maps</h2>
+        <h2 id="judul-lokasi" class="location-card-title">
+          {hasVerifiedMaps ? 'Lokasi & Google Maps' : 'Patokan Lokasi'}
+        </h2>
         <LocationMeta
           area={data.area}
           cityOrRegency={data.cityOrRegency}
@@ -319,9 +336,10 @@ const locationSummary =
   .detail-note-block {
     padding: 1.15rem 1.25rem;
     background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-top: 2px solid var(--ink-primary);
+    border: 1.5px solid var(--border-interactive);
+    border-top: 3px solid var(--ink-primary);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
     margin-bottom: 1.15rem;
   }
 
@@ -380,8 +398,9 @@ const locationSummary =
   .photo-figure {
     margin: 0;
     background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
+    border: 1.5px solid var(--border-interactive);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
     overflow: hidden;
   }
 
@@ -418,6 +437,7 @@ const locationSummary =
     background-color: var(--bg-surface);
     border: 1.5px solid var(--border-interactive);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
   }
 
   .location-card-title {
@@ -431,7 +451,7 @@ const locationSummary =
     gap: 0.65rem;
     margin-top: 1.1rem;
     padding-top: 0.9rem;
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px dashed var(--border-interactive);
   }
 
   .related-head {

@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/mie-ayam-mi-ku/20261126_121304.webp"
+    thumb: "/jajaninbandung/images/places/mie-ayam-mi-ku/20261126_121304-thumb.webp"
     alt: "Dokumentasi Mie Ayam Mi-ku Bagusrangin (1)"
     width: 3060
     height: 4080

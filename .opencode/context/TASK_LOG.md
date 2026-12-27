@@ -171,3 +171,13 @@ Aksi selesai:
 Aksi selesai:
 - Mengoptimalkan 54 foto baru (resolusi penuh utuh WebP via `Pillow + pillow-heif`) dan 2 video baru (`mie-tek-tek-anglo-satu-rasa` via `ffmpeg`) sehingga total dokumentasi menjadi **142 foto + 7 video pada 28 tempat** (`1181.75 MB -> 259.56 MB`, hemat `78.0%`).
 - Memverifikasi `npm run verify:places`, `npm run build`, dan `npm run audit:site`, lalu commit & push ke `origin/main`.
+
+
+## 2026-12-27 (lanjutan 2): Visual Refresh "Buku Saku Kuliner Bandung" (D-027) & Revisi Konsistensi Konten
+Aksi selesai:
+- Menerapkan palet hangat **Warm Paper** (Mode Siang) dan **Warm Dark / Roasted Espresso** (Mode Malam) lulus WCAG AA/AAA pada `src/styles/global.css`, `src/layouts/BaseLayout.astro`, dan `public/favicon.svg`, lengkap dengan tekstur SVG paper grain tipis, pemisah garis `dashed` & double hairline, `--shadow-hard`, dan aksen font monospace `tabular-nums`.
+- Memadatkan header mobile menjadi 1 baris (`SiteHeader.astro`), merancang ulang `SearchFilterBar.astro` menjadi 1 search bar + horizontal-scroll chip kategori + select `Area` ringkas, dan merancang kartu indeks `PlaceCard.astro` dengan thumbnail kotak proporsional (`-thumb.webp` 320x320 hasil `scripts/optimize_media.py` pada 29 tempat berfoto) agar tinggi kartu berfoto dan tanpa foto seimbang.
+- Mengganti deretan pill statistik di Beranda, `/direktori/`, `/kategori/[id]/`, dan `/cerita/` menjadi baris indeks tipografi monospace ringkas (`85 Tempat · 9 Kategori · 19 Area`), serta memperbarui `VerdictStrip.astro` dan `CategoryCard.astro`.
+- Menghapus total halaman internal `/komponen/` (`src/pages/komponen.astro`, link di Footer/Direktori/Kategori, entri `robots.txt`) dan menambah pengecekan anti-`/komponen/` di `scripts/sprint7_audit.mjs`.
+- Menyelaraskan seluruh copy kondisional: halaman detail tempat ber-review panjang (`/tempat/bakmi-aseu/`) tidak lagi memunculkan teks fallback, menghilangkan frasa "di sebelah", membuat status Beranda dinamis terhadap jumlah `pending`, dan menampilkan status jujur "Patokan Lokasi" untuk 3 entri tanpa link Google Maps (`baso-tahu-pak-ade`, `lomie-telkom`, `mie-baso-pangsit-miskam`) di detail tempat, cerita, direktori, dan `/tentang/`.
+- Menjalankan `npm run verify:places`, `npm run build` (104 halaman, 0 error), `npm run audit:site` (3.318 tautan/aset utuh, 0 broken link, 0 em dash), serta verifikasi visual & DOM di headless Chromium (`375x812`, `1000x800`, `1440x900`, Mode Siang & Mode Malam), lalu commit & push ke `origin/main`.

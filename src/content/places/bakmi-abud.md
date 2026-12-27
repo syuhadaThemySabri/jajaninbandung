@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/bakmi-abud/20261018_115501.webp"
+    thumb: "/jajaninbandung/images/places/bakmi-abud/20261018_115501-thumb.webp"
     alt: "Dokumentasi Bakmi Abud (1)"
     width: 4080
     height: 3060

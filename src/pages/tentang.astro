@@ -37,7 +37,7 @@ const { regions, pendingRegionNote } = siteConfig;
           <div class="guide-item">
             <dt>3. Tidak mengarang data</dt>
             <dd>
-              Alamat, titik Google Maps, harga, atau jam buka tidak pernah ditebak. Sebelum suatu tempat dibuka ke halaman publik, link Google Maps-nya dicek manual dulu.
+              Alamat, titik Google Maps, harga, atau jam buka tidak pernah ditebak. Link Google Maps dicek manual sesuai cabang yang pernah gue datengin; kalau suatu tempat belum ketemu pin petanya, statusnya ditandai jujur apa adanya.
             </dd>
           </div>
           <div class="guide-item">
@@ -73,7 +73,7 @@ const { regions, pendingRegionNote } = siteConfig;
               <TagBadge label="Patokan dari catatan awal (titik peta belum dicek)" variant="neutral" />
             </dt>
             <dd>
-              Baru berupa catatan jalan mentah dari daftar awal. Listing dengan status ini masih ditahan dan belum dibuka di direktori publik.
+              Patokan jalan ini diambil dari catatan awal karena pin Google Maps-nya belum ketemu atau belum terdaftar jelas. Beberapa tempat lawas dengan status ini tetap gue cantumin secara jujur lengkap dengan penanda ini, tanpa link peta hasil tebakan.
             </dd>
           </div>
           <div class="guide-item">
@@ -121,9 +121,10 @@ const { regions, pendingRegionNote } = siteConfig;
   .about-card {
     padding: clamp(1.15rem, 2.5vw, 1.5rem);
     background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
-    border-top: 2px solid var(--ink-primary);
+    border: 1.5px solid var(--border-interactive);
+    border-top: 3px solid var(--ink-primary);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
   }
 
   .about-card h2 {
@@ -140,7 +141,7 @@ const { regions, pendingRegionNote } = siteConfig;
 
   .guide-item {
     padding-top: 0.75rem;
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px dashed var(--border-subtle);
   }
 
   .guide-item:first-child {

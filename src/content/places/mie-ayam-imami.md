@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/mie-ayam-imami/20260917_115623.webp"
+    thumb: "/jajaninbandung/images/places/mie-ayam-imami/20260917_115623-thumb.webp"
     alt: "Dokumentasi Mie Ayam Imami (1)"
     width: 3060
     height: 4080

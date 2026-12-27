@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/pho-babah/20261117_163830.webp"
+    thumb: "/jajaninbandung/images/places/pho-babah/20261117_163830-thumb.webp"
     alt: "Dokumentasi Pho Babah (1)"
     width: 3060
     height: 4080

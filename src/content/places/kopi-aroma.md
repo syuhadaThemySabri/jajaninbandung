@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/kopi-aroma/20260212_120741.webp"
+    thumb: "/jajaninbandung/images/places/kopi-aroma/20260212_120741-thumb.webp"
     alt: "Dokumentasi Kopi Aroma (1)"
     width: 3060
     height: 4080

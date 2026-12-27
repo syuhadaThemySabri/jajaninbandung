@@ -31,6 +31,7 @@ const categoryName = category?.name ?? linkedPlace?.data.category ?? 'Kuliner';
 const rating = story.data.personalRating ?? linkedPlace?.data.personalRating;
 const revisit = story.data.wouldRevisit ?? linkedPlace?.data.wouldRevisit;
 const isPlacePublished = linkedPlace?.data.contentStatus === 'published';
+const linkedHasMaps = Boolean(linkedPlace?.data.mapsLinks.some((link) => link.verified));
 
 const otherStories = allPublishedStories
   .filter((item) => item.id !== story.id)
@@ -111,7 +112,7 @@ const otherStories = allPublishedStories
           {isPlacePublished && linkedPlace ? (
             <div class="sidebar-actions">
               <a href={withBase(`tempat/${linkedPlace.data.id}/`)} class="btn btn-primary">
-                Buka Detail & Google Maps
+                {linkedHasMaps ? 'Buka Detail & Google Maps' : 'Buka Detail & Patokan Lokasi'}
               </a>
               <a href={withBase('cerita/')} class="btn btn-secondary">
                 Semua Cerita
@@ -229,7 +230,7 @@ const otherStories = allPublishedStories
     color: var(--ink-secondary);
     padding-bottom: 1rem;
     margin-bottom: 1.25rem;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px dashed var(--border-interactive);
   }
 
   .story-prose :global(p) {
@@ -254,6 +255,7 @@ const otherStories = allPublishedStories
     background-color: var(--bg-surface);
     border: 1.5px solid var(--border-interactive);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
   }
 
   .sidebar-heading {
@@ -270,7 +272,7 @@ const otherStories = allPublishedStories
 
   .sidebar-row {
     padding-top: 0.55rem;
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px dashed var(--border-subtle);
   }
 
   .sidebar-row:first-child {
@@ -340,15 +342,16 @@ const otherStories = allPublishedStories
     height: 100%;
     padding: 1rem 1.15rem;
     background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
+    border: 1.5px solid var(--border-interactive);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
     text-decoration: none;
     transition: border-color 140ms ease, box-shadow 140ms ease;
   }
 
   .more-story-link:hover {
     border-color: var(--brand-terracotta);
-    box-shadow: var(--shadow-elevated);
+    box-shadow: 3px 3px 0 var(--brand-terracotta);
   }
 
   .more-story-title {

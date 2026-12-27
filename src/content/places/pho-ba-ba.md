@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/pho-ba-ba/20261112_184302.webp"
+    thumb: "/jajaninbandung/images/places/pho-ba-ba/20261112_184302-thumb.webp"
     alt: "Dokumentasi Pho Ba Ba (1)"
     width: 3060
     height: 4080

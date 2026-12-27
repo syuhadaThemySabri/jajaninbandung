@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/roti-sidodadi/20261018_111948.webp"
+    thumb: "/jajaninbandung/images/places/roti-sidodadi/20261018_111948-thumb.webp"
     alt: "Dokumentasi Roti Sidodadi (1)"
     width: 3060
     height: 4080

@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_110433.webp"
+    thumb: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_110433-thumb.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (1)"
     width: 6120
     height: 8160

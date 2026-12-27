@@ -32,13 +32,11 @@ const storyItems = await Promise.all(
   <section class="stories-hero container">
     <div class="stories-head">
       <div class="stories-head-copy">
+        <p class="stories-index mono">{storyItems.length} Cerita Panjang &middot; Bandung Raya</p>
         <h1>Cerita & Review Panjang</h1>
         <p class="stories-lead">
           Ga semua tempat di direktori gue punya tulisan panjang, dan itu wajar. Di sini khusus kumpulin tempat-tempat yang sempet gue tulis lebih detail soal rasa, porsi, kisaran harga, sama penilaian pribadi gue.
         </p>
-      </div>
-      <div class="stories-badges">
-        <TagBadge label={`${storyItems.length} cerita tayang`} variant="kunyit" />
       </div>
     </div>
   </section>
@@ -136,6 +134,15 @@ const storyItems = await Promise.all(
     max-width: 44rem;
   }
 
+  .stories-index {
+    margin: 0 0 0.4rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
   .stories-lead {
     color: var(--ink-secondary);
     margin-bottom: 0;
@@ -161,9 +168,10 @@ const storyItems = await Promise.all(
     height: 100%;
     padding: clamp(1.15rem, 2.5vw, 1.4rem);
     background-color: var(--bg-card);
-    border: 1px solid var(--border-subtle);
+    border: 1.5px solid var(--border-interactive);
     border-top: 3px solid var(--brand-terracotta);
     border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
   }
 
   .story-top-meta {
@@ -197,7 +205,7 @@ const storyItems = await Promise.all(
   .story-meta {
     margin: 0;
     padding-top: 0.55rem;
-    border-top: 1px solid var(--border-subtle);
+    border-top: 1px dashed var(--border-subtle);
     display: flex;
     flex-direction: column;
     gap: 0.3rem;

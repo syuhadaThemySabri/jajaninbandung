@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/dreezel-coffee/20260326_174221.webp"
+    thumb: "/jajaninbandung/images/places/dreezel-coffee/20260326_174221-thumb.webp"
     alt: "Dokumentasi Dreezel Coffee (1)"
     width: 3060
     height: 4080

@@ -23,6 +23,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/kozi-coffee/20260601_124015.webp"
+    thumb: "/jajaninbandung/images/places/kozi-coffee/20260601_124015-thumb.webp"
     alt: "Dokumentasi Kozi Coffee (1)"
     width: 3060
     height: 4080

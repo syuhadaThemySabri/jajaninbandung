@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20250608_143057.webp"
+    thumb: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20250608_143057-thumb.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (1)"
     width: 3060
     height: 4080

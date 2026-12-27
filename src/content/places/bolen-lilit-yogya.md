@@ -22,6 +22,7 @@ visited: true
 longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/bolen-lilit-yogya/20260425_133515.webp"
+    thumb: "/jajaninbandung/images/places/bolen-lilit-yogya/20260425_133515-thumb.webp"
     alt: "Dokumentasi Bolen Lilit Yogya (1)"
     width: 4080
     height: 3060
