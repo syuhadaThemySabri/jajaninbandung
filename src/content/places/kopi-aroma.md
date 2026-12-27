@@ -24,33 +24,33 @@ photos:
   - src: "/jajaninbandung/images/places/kopi-aroma/20260212_120741.webp"
     thumb: "/jajaninbandung/images/places/kopi-aroma/20260212_120741-thumb.webp"
     alt: "Dokumentasi Kopi Aroma (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kopi-aroma/20260212_120756.webp"
     alt: "Dokumentasi Kopi Aroma (2)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kopi-aroma/20260212_120805.webp"
     alt: "Dokumentasi Kopi Aroma (3)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kopi-aroma/20260212_120827.webp"
     alt: "Dokumentasi Kopi Aroma (4)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kopi-aroma/20260212_120845.webp"
     alt: "Dokumentasi Kopi Aroma (5)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kopi-aroma/20260212_120930.webp"
     alt: "Dokumentasi Kopi Aroma (6)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

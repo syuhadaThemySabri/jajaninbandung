@@ -30,6 +30,9 @@ BASE_PATH = "/jajaninbandung"
 
 PHOTO_EXTS = {".heic", ".jpg", ".jpeg", ".png", ".webp", ".avif"}
 VIDEO_EXTS = {".mp4", ".mov", ".webm"}
+# Batas sisi terpanjang foto galeri (proporsional, 0 crop) agar tetap tajam di Retina
+# sekaligus ringan dimuat di jaringan seluler tanpa kotak kosong saat scroll.
+MAX_GALLERY_EDGE = 1800
 
 
 def probe_video_dims(path: Path) -> tuple[int, int]:
@@ -60,8 +63,10 @@ def optimize_photo(src: Path, dest: Path, force: bool = False) -> dict:
             im = ImageOps.exif_transpose(im)
             if im.mode not in ("RGB", "RGBA"):
                 im = im.convert("RGB")
+            if max(im.size) > MAX_GALLERY_EDGE:
+                im.thumbnail((MAX_GALLERY_EDGE, MAX_GALLERY_EDGE), Image.LANCZOS)
             w, h = im.size
-            im.save(dest, "WEBP", quality=82, method=5)
+            im.save(dest, "WEBP", quality=80, method=5)
     else:
         with Image.open(dest) as im:
             w, h = im.size
@@ -177,6 +182,7 @@ def update_place_media_frontmatter(md_path: Path, photos: list[dict], videos: li
 def main() -> None:
     import sys
     force = "--force" in sys.argv
+    force_photos = force or ("--force-photos" in sys.argv)
 
     total_raw = 0
     total_opt = 0
@@ -208,7 +214,7 @@ def main() -> None:
             idx, f = args
             out_name = f"{f.stem}.webp"
             full_dest = out_dir / out_name
-            info = optimize_photo(f, full_dest, force=force)
+            info = optimize_photo(f, full_dest, force=force_photos)
             meta = {
                 "src": f"{BASE_PATH}/images/places/{slug}/{out_name}",
                 "alt": f"Dokumentasi {place_name} ({idx})",

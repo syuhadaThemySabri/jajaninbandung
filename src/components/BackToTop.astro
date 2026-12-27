@@ -1,0 +1,92 @@
+---
+interface Props {
+  threshold?: number;
+  label?: string;
+}
+
+const { threshold = 500, label = 'Atas' } = Astro.props;
+---
+
+<button
+  type="button"
+  class="back-to-top mono"
+  data-back-to-top
+  data-threshold={String(threshold)}
+  aria-label="Kembali ke atas halaman"
+  hidden
+>
+  <span aria-hidden="true">↑</span>
+  <span>{label}</span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-back-to-top]').forEach((btn) => {
+    const threshold = Number(btn.dataset.threshold ?? '500') || 500;
+    let ticking = false;
+
+    function syncVisibility() {
+      const shouldShow = window.scrollY > threshold;
+      btn.hidden = !shouldShow;
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(syncVisibility);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    syncVisibility();
+
+    btn.addEventListener('click', () => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.scrollTo({
+        top: 0,
+        behavior: reduceMotion ? 'auto' : 'smooth',
+      });
+    });
+  });
+</script>
+
+<style>
+  .back-to-top {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.5rem 0.85rem;
+    background-color: var(--bg-card);
+    color: var(--ink-primary);
+    border: 1.5px solid var(--ink-primary);
+    border-radius: var(--radius-control);
+    box-shadow: 2px 2px 0 var(--ink-primary);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease,
+      transform 90ms ease;
+  }
+
+  .back-to-top[hidden] {
+    display: none;
+  }
+
+  .back-to-top:hover {
+    background-color: var(--bg-surface);
+    border-color: var(--brand-terracotta);
+    color: var(--brand-terracotta);
+    box-shadow: 2px 2px 0 var(--brand-terracotta);
+  }
+
+  .back-to-top:active {
+    transform: translate(1px, 1px);
+    box-shadow: none;
+  }
+</style>

@@ -24,48 +24,48 @@ photos:
   - src: "/jajaninbandung/images/places/kinterra-space/20260414_111207.webp"
     thumb: "/jajaninbandung/images/places/kinterra-space/20260414_111207-thumb.webp"
     alt: "Dokumentasi Kinterra Coffee & Space (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kinterra-space/20260414_111251.webp"
     alt: "Dokumentasi Kinterra Coffee & Space (2)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kinterra-space/20260414_111317.webp"
     alt: "Dokumentasi Kinterra Coffee & Space (3)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kinterra-space/20260414_122401.webp"
     alt: "Dokumentasi Kinterra Coffee & Space (4)"
-    width: 8160
-    height: 6120
+    width: 1800
+    height: 1350
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kinterra-space/20260414_125925.webp"
     alt: "Dokumentasi Kinterra Coffee & Space (5)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kinterra-space/20260414_130000.webp"
     alt: "Dokumentasi Kinterra Coffee & Space (6)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kinterra-space/20260414_130019.webp"
     alt: "Dokumentasi Kinterra Coffee & Space (7)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kinterra-space/20260414_130026.webp"
     alt: "Dokumentasi Kinterra Coffee & Space (8)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kinterra-space/20260414_130031.webp"
     alt: "Dokumentasi Kinterra Coffee & Space (9)"
-    width: 8160
-    height: 6120
+    width: 1800
+    height: 1350
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

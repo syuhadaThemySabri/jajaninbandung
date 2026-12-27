@@ -24,13 +24,13 @@ photos:
   - src: "/jajaninbandung/images/places/sekoteng-bangkok/20261108_190325.webp"
     thumb: "/jajaninbandung/images/places/sekoteng-bangkok/20261108_190325-thumb.webp"
     alt: "Dokumentasi Sekoteng Bangkok (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/sekoteng-bangkok/20261108_190603.webp"
     alt: "Dokumentasi Sekoteng Bangkok (2)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

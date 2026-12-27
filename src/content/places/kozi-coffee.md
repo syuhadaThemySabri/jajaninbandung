@@ -25,38 +25,38 @@ photos:
   - src: "/jajaninbandung/images/places/kozi-coffee/20260601_124015.webp"
     thumb: "/jajaninbandung/images/places/kozi-coffee/20260601_124015-thumb.webp"
     alt: "Dokumentasi Kozi Coffee (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kozi-coffee/20260601_124019.webp"
     alt: "Dokumentasi Kozi Coffee (2)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kozi-coffee/20260601_124031.webp"
     alt: "Dokumentasi Kozi Coffee (3)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kozi-coffee/20261108_141454.webp"
     alt: "Dokumentasi Kozi Coffee (4)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kozi-coffee/20261108_141459.webp"
     alt: "Dokumentasi Kozi Coffee (5)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kozi-coffee/20261108_141506.webp"
     alt: "Dokumentasi Kozi Coffee (6)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/kozi-coffee/20261108_141527.webp"
     alt: "Dokumentasi Kozi Coffee (7)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

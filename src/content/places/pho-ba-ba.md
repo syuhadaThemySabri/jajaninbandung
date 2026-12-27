@@ -24,33 +24,33 @@ photos:
   - src: "/jajaninbandung/images/places/pho-ba-ba/20261112_184302.webp"
     thumb: "/jajaninbandung/images/places/pho-ba-ba/20261112_184302-thumb.webp"
     alt: "Dokumentasi Pho Ba Ba (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pho-ba-ba/20261112_184306.webp"
     alt: "Dokumentasi Pho Ba Ba (2)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pho-ba-ba/20261112_184311.webp"
     alt: "Dokumentasi Pho Ba Ba (3)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pho-ba-ba/20261112_184318.webp"
     alt: "Dokumentasi Pho Ba Ba (4)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pho-ba-ba/20261112_184329.webp"
     alt: "Dokumentasi Pho Ba Ba (5)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pho-ba-ba/20261112_184332.webp"
     alt: "Dokumentasi Pho Ba Ba (6)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

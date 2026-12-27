@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BackToTop from '../../components/BackToTop.astro';
 import PlaceCard from '../../components/PlaceCard.astro';
 import StateNotice from '../../components/StateNotice.astro';
 import { categories, type CategoryItem } from '../../data/categories';
@@ -63,11 +64,25 @@ const otherCategories = categories.filter((item) => item.id !== category.id);
         </a>
       </div>
     </div>
+
+    <nav class="cat-quick-nav" aria-label="Pindah kategori cepat">
+      <div class="cat-chip-scroller" data-cat-chip-scroller>
+        {categories.map((cat) => (
+          <a
+            href={withBase(`kategori/${cat.id}/`)}
+            class="cat-chip"
+            aria-current={cat.id === category.id ? 'page' : undefined}
+          >
+            {cat.shortName}
+          </a>
+        ))}
+      </div>
+    </nav>
   </section>
 
   <section class="category-results container" aria-label={`Daftar tempat ${category.name}`}>
     {publishedInCategory.length > 0 ? (
-      <ul class="places-grid">
+      <ul class="places-grid" data-category-places-list>
         {publishedInCategory.map((entry) => (
           <li>
             <PlaceCard
@@ -127,7 +142,76 @@ const otherCategories = categories.filter((item) => item.id !== category.id);
       ))}
     </ul>
   </section>
+
+  <BackToTop threshold={500} />
 </BaseLayout>
+
+<script>
+  // Geser chip kategori aktif agar langsung terlihat pada scroller horizontal mobile.
+  const chipScroller = document.querySelector<HTMLElement>('[data-cat-chip-scroller]');
+  const activeChip = chipScroller?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (chipScroller && activeChip && chipScroller.scrollWidth > chipScroller.clientWidth) {
+    const left =
+      activeChip.offsetLeft - chipScroller.clientWidth / 2 + activeChip.clientWidth / 2;
+    chipScroller.scrollTo({ left: Math.max(0, left), behavior: 'auto' });
+  }
+
+  // Simpan & pulihkan posisi scroll saat kembali dari halaman detail tempat.
+  const SCROLL_KEY = `jajanin-scroll:${window.location.pathname}`;
+  const SCROLL_MAX_AGE_MS = 30 * 60 * 1000;
+
+  function saveScroll() {
+    try {
+      sessionStorage.setItem(
+        SCROLL_KEY,
+        JSON.stringify({ y: Math.round(window.scrollY), ts: Date.now() })
+      );
+    } catch {
+      // Abaikan bila sessionStorage tidak tersedia.
+    }
+  }
+
+  document.querySelector('[data-category-places-list]')?.addEventListener('click', (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest('a[href]')) {
+      saveScroll();
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (window.scrollY > 0) saveScroll();
+  });
+
+  function restoreCategoryScroll(force = false) {
+    const nav = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    if (!force && nav?.type !== 'back_forward') return;
+    try {
+      const raw = sessionStorage.getItem(SCROLL_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (
+        typeof parsed?.y !== 'number' ||
+        parsed.y <= 0 ||
+        Date.now() - parsed.ts > SCROLL_MAX_AGE_MS
+      ) {
+        return;
+      }
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: parsed.y, behavior: 'auto' });
+      });
+    } catch {
+      // Abaikan bila gagal membaca sessionStorage.
+    }
+  }
+
+  restoreCategoryScroll(false);
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) restoreCategoryScroll(true);
+  });
+</script>
 
 <style>
   .category-hero {
@@ -202,6 +286,62 @@ const otherCategories = categories.filter((item) => item.id !== category.id);
     color: var(--ink-secondary);
   }
 
+  .cat-quick-nav {
+    margin-top: 0.85rem;
+  }
+
+  .cat-chip-scroller {
+    display: flex;
+    gap: 0.45rem;
+    overflow-x: auto;
+    padding: 0.2rem 0.1rem 0.35rem;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .cat-chip-scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cat-chip {
+    flex: 0 0 auto;
+    scroll-snap-align: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.4rem 0.85rem;
+    border-radius: var(--radius-control);
+    border: 1.5px solid var(--border-interactive);
+    background-color: var(--bg-card);
+    color: var(--ink-primary);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+  }
+
+  .cat-chip:hover {
+    border-color: var(--ink-primary);
+  }
+
+  .cat-chip[aria-current='page'] {
+    background-color: var(--brand-terracotta);
+    border-color: var(--brand-terracotta);
+    color: var(--brand-terracotta-ink);
+    box-shadow: 2px 2px 0 var(--ink-primary);
+  }
+
+  @media (min-width: 52rem) {
+    .cat-chip-scroller {
+      flex-wrap: wrap;
+      overflow: visible;
+      padding-inline: 0;
+    }
+  }
+
   .category-results {
     padding-top: 0.25rem;
   }
@@ -216,7 +356,7 @@ const otherCategories = categories.filter((item) => item.id !== category.id);
   }
 
   .other-categories {
-    padding-bottom: clamp(1.25rem, 3vw, 2.25rem);
+    padding-bottom: clamp(4.75rem, 6vw, 5.5rem);
   }
 
   .other-cat-list {

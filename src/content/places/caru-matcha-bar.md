@@ -24,23 +24,23 @@ photos:
   - src: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145759.webp"
     thumb: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145759-thumb.webp"
     alt: "Dokumentasi Caru Matcha Bar (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145800.webp"
     alt: "Dokumentasi Caru Matcha Bar (2)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145809.webp"
     alt: "Dokumentasi Caru Matcha Bar (3)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145810.webp"
     alt: "Dokumentasi Caru Matcha Bar (4)"
-    width: 3464
-    height: 3463
+    width: 1800
+    height: 1799
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

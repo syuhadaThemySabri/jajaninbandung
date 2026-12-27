@@ -40,7 +40,7 @@ const areaId = `${formId}-area`;
       name="q"
       type="search"
       class="field-control"
-      placeholder="Contoh: yamin, batagor, Dipatiukur..."
+      placeholder="Cari: yamin, batagor, Braga..."
       autocomplete="off"
       data-filter-query
     />
@@ -201,6 +201,7 @@ const areaId = `${formId}-area`;
     hydrateFromUrl();
     applyFilter(false);
     revealActiveChip();
+    form.dataset.filterReady = 'true';
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();

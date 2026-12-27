@@ -24,18 +24,18 @@ photos:
   - src: "/jajaninbandung/images/places/mie-ayam-imami/20260917_115623.webp"
     thumb: "/jajaninbandung/images/places/mie-ayam-imami/20260917_115623-thumb.webp"
     alt: "Dokumentasi Mie Ayam Imami (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/mie-ayam-imami/20260917_115635.webp"
     alt: "Dokumentasi Mie Ayam Imami (2)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/mie-ayam-imami/20260917_115640.webp"
     alt: "Dokumentasi Mie Ayam Imami (3)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

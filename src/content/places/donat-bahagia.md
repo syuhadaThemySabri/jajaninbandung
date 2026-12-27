@@ -24,18 +24,18 @@ photos:
   - src: "/jajaninbandung/images/places/donat-bahagia/20260723_141717.webp"
     thumb: "/jajaninbandung/images/places/donat-bahagia/20260723_141717-thumb.webp"
     alt: "Dokumentasi Donat Bahagia (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/donat-bahagia/20260723_141729.webp"
     alt: "Dokumentasi Donat Bahagia (2)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/donat-bahagia/20260723_141735.webp"
     alt: "Dokumentasi Donat Bahagia (3)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

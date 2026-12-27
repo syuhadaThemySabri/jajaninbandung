@@ -181,3 +181,15 @@ Aksi selesai:
 - Menghapus total halaman internal `/komponen/` (`src/pages/komponen.astro`, link di Footer/Direktori/Kategori, entri `robots.txt`) dan menambah pengecekan anti-`/komponen/` di `scripts/sprint7_audit.mjs`.
 - Menyelaraskan seluruh copy kondisional: halaman detail tempat ber-review panjang (`/tempat/bakmi-aseu/`) tidak lagi memunculkan teks fallback, menghilangkan frasa "di sebelah", membuat status Beranda dinamis terhadap jumlah `pending`, dan menampilkan status jujur "Patokan Lokasi" untuk 3 entri tanpa link Google Maps (`baso-tahu-pak-ade`, `lomie-telkom`, `mie-baso-pangsit-miskam`) di detail tempat, cerita, direktori, dan `/tentang/`.
 - Menjalankan `npm run verify:places`, `npm run build` (104 halaman, 0 error), `npm run audit:site` (3.318 tautan/aset utuh, 0 broken link, 0 em dash), serta verifikasi visual & DOM di headless Chromium (`375x812`, `1000x800`, `1440x900`, Mode Siang & Mode Malam), lalu commit & push ke `origin/main`.
+
+
+## 2026-12-27 (lanjutan 3): Perbaikan Navigasi/UX & Polish Minor Mobile + Media
+Aksi selesai:
+- Memulihkan posisi scroll `/direktori/` (dan `/kategori/[id]/`) melalui `sessionStorage` per `pathname + search` saat pengguna kembali via tombol Back browser maupun tombol kembali di halaman detail.
+- Menambahkan tombol `← Kembali` sadar konteks (`data-smart-back`) di `src/pages/tempat/[slug].astro` yang memanggil `history.back()` bila berasal dari daftar internal (menjaga filter & scroll) dengan fallback `href="/jajaninbandung/direktori/"` untuk akses langsung.
+- Membuat komponen tombol mengambang `src/components/BackToTop.astro` (`↑ Atas`, muncul setelah scroll > 500px) dan memasangnya pada `/direktori/` dan `/kategori/[id]/`.
+- Menambahkan penutupan otomatis mobile drawer saat klik/tap di luar `<header>` dan active state induk `Direktori` saat berada di `/tempat/*` atau `/kategori/*` di `src/components/SiteHeader.astro`.
+- Menambahkan bar chip pindah kategori cepat di bagian atas `src/pages/kategori/[id].astro`.
+- Mempersingkat placeholder pencarian di Beranda dan `SearchFilterBar.astro` agar terbaca utuh tanpa terpotong di layar `375px`.
+- Mengubah foto pertama galeri di `src/pages/tempat/[slug].astro` menjadi `loading="eager"` + `fetchpriority="high"` + latar `var(--bg-surface)` dan membatasi sisi terpanjang galeri WebP secara proporsional (maks `1800px`, 0 crop) di `scripts/optimize_media.py` sehingga total 143 foto galeri menyusut dari **164,15 MB menjadi 25,26 MB** (maks `456,3 KB` per foto).
+- Verifikasi penuh: `npm run verify:places`, `npm run build` (104 halaman, 0 error), `npm run audit:site` (3.484 tautan/aset utuh, 0 broken link, 0 em dash), serta uji interaktif & screenshot headless Chromium di `375×812` dan `1440×900` (Mode Siang & Mode Malam), lalu commit & push ke `origin/main`.

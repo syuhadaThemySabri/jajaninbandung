@@ -24,23 +24,23 @@ photos:
   - src: "/jajaninbandung/images/places/dreezel-coffee/20260326_174221.webp"
     thumb: "/jajaninbandung/images/places/dreezel-coffee/20260326_174221-thumb.webp"
     alt: "Dokumentasi Dreezel Coffee (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/dreezel-coffee/20260326_174227.webp"
     alt: "Dokumentasi Dreezel Coffee (2)"
-    width: 2448
-    height: 3264
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/dreezel-coffee/20260326_174244.webp"
     alt: "Dokumentasi Dreezel Coffee (3)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/dreezel-coffee/20260326_174255.webp"
     alt: "Dokumentasi Dreezel Coffee (4)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

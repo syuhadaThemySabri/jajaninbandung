@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BackToTop from '../components/BackToTop.astro';
 import PlaceCard from '../components/PlaceCard.astro';
 import SearchFilterBar from '../components/SearchFilterBar.astro';
 import StateNotice from '../components/StateNotice.astro';
@@ -132,7 +133,103 @@ const categoryLabels = Object.fromEntries(categories.map((cat) => [cat.id, cat.n
       </StateNotice>
     )}
   </section>
+
+  <BackToTop threshold={500} />
 </BaseLayout>
+
+<script>
+  const SCROLL_PREFIX = 'jajanin-scroll:';
+  const SCROLL_MAX_AGE_MS = 30 * 60 * 1000;
+
+  function currentScrollKey() {
+    return `${SCROLL_PREFIX}${window.location.pathname}${window.location.search}`;
+  }
+
+  function saveScrollPosition() {
+    try {
+      sessionStorage.setItem(
+        currentScrollKey(),
+        JSON.stringify({ y: Math.round(window.scrollY), ts: Date.now() })
+      );
+    } catch {
+      // Abaikan bila sessionStorage tidak tersedia.
+    }
+  }
+
+  function readSavedScroll(): number | null {
+    try {
+      const raw = sessionStorage.getItem(currentScrollKey());
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (typeof parsed?.y !== 'number' || typeof parsed?.ts !== 'number') return null;
+      if (Date.now() - parsed.ts > SCROLL_MAX_AGE_MS) {
+        sessionStorage.removeItem(currentScrollKey());
+        return null;
+      }
+      return parsed.y;
+    } catch {
+      return null;
+    }
+  }
+
+  const listEl = document.querySelector('[data-places-list]');
+  listEl?.addEventListener('click', (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest('a[href]')) {
+      saveScrollPosition();
+    }
+  });
+
+  window.addEventListener('pagehide', () => {
+    if (window.scrollY > 0) saveScrollPosition();
+  });
+
+  function isBackForwardNav() {
+    const nav = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined;
+    return nav?.type === 'back_forward';
+  }
+
+  function restoreScrollPosition(force = false) {
+    if (!force && !isBackForwardNav()) return;
+    const savedY = readSavedScroll();
+    if (savedY === null || savedY <= 0) return;
+
+    if ('scrollRestoration' in history) {
+      history.scrollRestoration = 'manual';
+    }
+
+    const apply = () => {
+      window.scrollTo({ top: savedY, behavior: 'auto' });
+    };
+
+    window.requestAnimationFrame(() => {
+      apply();
+      window.requestAnimationFrame(apply);
+    });
+  }
+
+  const filterForm = document.getElementById('direktori-filter');
+  if (isBackForwardNav()) {
+    if (filterForm?.dataset.filterReady === 'true') {
+      restoreScrollPosition(true);
+    } else if (filterForm) {
+      filterForm.addEventListener('bfg:filter-change', () => restoreScrollPosition(true), {
+        once: true,
+      });
+      window.setTimeout(() => restoreScrollPosition(true), 80);
+    } else {
+      restoreScrollPosition(true);
+    }
+  }
+
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+      restoreScrollPosition(true);
+    }
+  });
+</script>
 
 <script define:vars={{ categoryLabels, totalRecorded: allPlaces.length, totalCategories: categories.length }}>
   const filterForm = document.getElementById('direktori-filter');
@@ -203,7 +300,7 @@ const categoryLabels = Object.fromEntries(categories.map((cat) => [cat.id, cat.n
   }
 
   .directory-results {
-    padding-bottom: clamp(1.5rem, 4vw, 3rem);
+    padding-bottom: clamp(4.75rem, 6vw, 5.5rem);
   }
 
   .places-grid {

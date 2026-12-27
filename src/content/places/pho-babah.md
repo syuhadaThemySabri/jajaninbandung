@@ -24,13 +24,13 @@ photos:
   - src: "/jajaninbandung/images/places/pho-babah/20261117_163830.webp"
     thumb: "/jajaninbandung/images/places/pho-babah/20261117_163830-thumb.webp"
     alt: "Dokumentasi Pho Babah (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pho-babah/20261117_163834.webp"
     alt: "Dokumentasi Pho Babah (2)"
-    width: 4080
-    height: 3060
+    width: 1800
+    height: 1350
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

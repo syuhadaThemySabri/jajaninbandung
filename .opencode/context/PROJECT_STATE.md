@@ -33,7 +33,7 @@ Terakhir diperbarui: 2026-12-27
 - `src/data/`: `site.ts`, `categories.ts`, `tags.ts`, `schemas.ts`, `validatePlaces.ts`.
 - `src/content/places/`: 85 file Markdown (`<id>.md`): **85 `published`** (**82 `verified`** dengan titik Google Maps + `addressText` sesuai `D-023`, dan **3 `unverified`** dengan pengecualian `allowPublishWithoutMaps: true` sesuai `D-024`), tersebar di **19 area populer**, **29 tempat** memuat galeri foto/video teroptimasi (`public/images/places/`) plus thumbnail kotak ringan (`-thumb.webp`) untuk foto sampul kartu.
 - `src/content/stories/`: 5 artikel cerita panjang (`mie-123.md`, `bakmi-aseu.md`, `tsukamie-noodle-bar.md`, `mie-baso-pangsit-miskam.md`, `mie-baso-bintang-avon.md`) berstatus `published`.
-- `src/components/`: `SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`.
+- `src/components/`: `SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`, `BackToTop.astro`.
 - `src/layouts/BaseLayout.astro`, `src/styles/global.css`.
 - `src/pages/`: `index.astro`, `direktori.astro`, `cerita/index.astro`, `cerita/[slug].astro` (5 rute statis), `kategori/[id].astro` (9 rute statis), `tempat/[slug].astro` (85 rute statis `published`), `tentang.astro`, `sitemap.xml.ts`, `404.astro` (`/komponen/` sudah dihapus dari publik).
 - `public/`: `favicon.svg`, `robots.txt`, `.nojekyll`.
@@ -42,11 +42,11 @@ Terakhir diperbarui: 2026-12-27
 - `docs/`: `PROJECT_PLAN.md`, `DESIGN.md`, `DATA_AUDIT.md`, `OPEN_QUESTIONS.md`.
 
 ## Fakta terverifikasi
-- `npm run optimize:media` -> 143 foto WebP resolusi penuh utuh (`Pillow + pillow-heif`, 0 crop) + 29 thumbnail sampul kotak (`320x320` `-thumb.webp`) + 7 video MP4 pada 29 tempat (`1187.51 MB -> 260.30 MB`, hemat `78.1%`).
+- `npm run optimize:media` -> 143 foto WebP proporsional utuh (0 crop, maks 1800px, total 25.26 MB, maks 456.3 KB/foto) + 29 thumbnail sampul kotak (`320x320` `-thumb.webp`) + 7 video MP4 pada 29 tempat (`1187.51 MB -> 121.42 MB`, hemat `89.8%`).
 - `npm run verify:places` -> OK (85 file valid: 85 published, 0 needs_review, 82 URL Google Maps unik).
 - `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints`; membangun **104 halaman HTML** + `/sitemap.xml` (halaman `/komponen/` tidak ter-publish).
-- `npm run audit:site` -> `Audit Sprint 7 OK`: **104 halaman HTML valid**, **3.318 tautan/aset internal utuh**, 103 URL di `sitemap.xml`, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link, 0 referensi `/komponen/`.
-- Verifikasi peramban headless Chromium pada viewport `375x812`, `1000x800`, dan `1440x900` (Mode Siang & Mode Malam): header mobile 1 baris (`61px`), `0px` horizontal overflow, kartu pertama `/direktori/` langsung tampil di atas lipatan layar mobile (`y = 583px`), filter kategori/pencarian/area berfungsi, tema persisten lintas halaman, dan `/komponen/` mengembalikan 404.
+- `npm run audit:site` -> `Audit Sprint 7 OK`: **104 halaman HTML valid**, **3.484 tautan/aset internal utuh**, 103 URL di `sitemap.xml`, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link, 0 referensi `/komponen/`.
+- Verifikasi interaktif headless Chromium pada `375x812` dan `1440x900` (Mode Siang & Mode Malam): restore filter & scroll pada browser Back dan tombol `← Kembali`, tombol mengambang `↑ Atas`, tutup drawer saat tap di luar header, active nav `Direktori` di `/tempat/*` & `/kategori/*`, chip pindah kategori cepat, placeholder utuh di `375px`, dan galeri foto `/tempat/bakmi-abud/` tampil mulus tanpa kotak kosong putih.
 
 ## Isu dan pertanyaan terbuka
 - Lihat `docs/OPEN_QUESTIONS.md` bagian Masih terbuka (4 butir, tidak memblokir Sprint 4). Pengisian `mapsLinks` dapat ditahan sementara dan dicicil saat pemilik siap mempublikasikan listing (`D-021`).

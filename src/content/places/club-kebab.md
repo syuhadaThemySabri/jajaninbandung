@@ -24,18 +24,18 @@ photos:
   - src: "/jajaninbandung/images/places/club-kebab/20261113_164344.webp"
     thumb: "/jajaninbandung/images/places/club-kebab/20261113_164344-thumb.webp"
     alt: "Dokumentasi Club Kebab (1)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/club-kebab/20261113_164350.webp"
     alt: "Dokumentasi Club Kebab (2)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/club-kebab/20261113_164352.webp"
     alt: "Dokumentasi Club Kebab (3)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

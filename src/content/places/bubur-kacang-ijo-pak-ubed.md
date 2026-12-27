@@ -24,13 +24,13 @@ photos:
   - src: "/jajaninbandung/images/places/bubur-kacang-ijo-pak-ubed/20261122_194611.webp"
     thumb: "/jajaninbandung/images/places/bubur-kacang-ijo-pak-ubed/20261122_194611-thumb.webp"
     alt: "Dokumentasi Bubur Kacang Ijo Pak Ubed (1)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/bubur-kacang-ijo-pak-ubed/20261122_194614.webp"
     alt: "Dokumentasi Bubur Kacang Ijo Pak Ubed (2)"
-    width: 6120
-    height: 8160
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

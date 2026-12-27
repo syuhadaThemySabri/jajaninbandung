@@ -24,18 +24,18 @@ photos:
   - src: "/jajaninbandung/images/places/yamin-restorja-ciujung/20260723_133405.webp"
     thumb: "/jajaninbandung/images/places/yamin-restorja-ciujung/20260723_133405-thumb.webp"
     alt: "Dokumentasi Yamin Restorja Ciujung (1)"
-    width: 4080
-    height: 3060
+    width: 1800
+    height: 1350
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/yamin-restorja-ciujung/20260723_133410.webp"
     alt: "Dokumentasi Yamin Restorja Ciujung (2)"
-    width: 4080
-    height: 3060
+    width: 1800
+    height: 1350
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/yamin-restorja-ciujung/20260723_133415.webp"
     alt: "Dokumentasi Yamin Restorja Ciujung (3)"
-    width: 3060
-    height: 4080
+    width: 1350
+    height: 1800
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

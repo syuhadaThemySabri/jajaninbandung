@@ -12,7 +12,10 @@ const direktoriHref = withBase('direktori/');
 const ceritaHref = withBase('cerita/');
 const tentangHref = withBase('tentang/');
 const cleanPath = Astro.url.pathname.replace(/\/$/, '');
-const isDirektoriPage = cleanPath.endsWith('/direktori');
+const isDirektoriPage =
+  cleanPath.endsWith('/direktori') ||
+  cleanPath.includes('/tempat/') ||
+  cleanPath.includes('/kategori/');
 const isCeritaPage = cleanPath.endsWith('/cerita') || cleanPath.includes('/cerita/');
 const isTentangPage = cleanPath.endsWith('/tentang');
 ---
@@ -110,6 +113,7 @@ const isTentangPage = cleanPath.endsWith('/tentang');
 </header>
 
 <script>
+  const siteHeader = document.querySelector<HTMLElement>('.site-header');
   const themeBtn = document.getElementById('theme-toggle');
   const themeLabel = document.getElementById('theme-label');
   const navToggle = document.getElementById('nav-toggle');
@@ -164,6 +168,14 @@ const isTentangPage = cleanPath.endsWith('/tentang');
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && primaryNav?.classList.contains('is-open')) {
       closeMobileMenu(true);
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!primaryNav?.classList.contains('is-open')) return;
+    const target = event.target;
+    if (target instanceof Node && siteHeader && !siteHeader.contains(target)) {
+      closeMobileMenu(false);
     }
   });
 </script>
