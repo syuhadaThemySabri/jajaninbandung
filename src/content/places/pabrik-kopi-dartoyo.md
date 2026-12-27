@@ -23,68 +23,68 @@ longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20250608_143057.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (1)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20250608_143059.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (2)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20250608_143108.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (3)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260205_141455.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (4)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260205_141457.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (5)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260205_141509.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (6)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260205_141524.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (7)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260205_141539.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (8)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260205_141555.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (9)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260205_141603.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (10)"
-    width: 1200
-    height: 1600
+    width: 6120
+    height: 8160
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260630_152042.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (11)"
-    width: 1024
-    height: 1024
+    width: 6120
+    height: 8160
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260630_152047.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (12)"
-    width: 1024
-    height: 1024
+    width: 6120
+    height: 8160
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260630_152053.webp"
     alt: "Dokumentasi Pabrik Kopi Dartoyo (13)"
-    width: 1024
-    height: 1024
+    width: 6120
+    height: 8160
     attribution: "Dokumentasi pribadi"
 videos:
   - src: "/jajaninbandung/images/places/pabrik-kopi-dartoyo/20260630_151802.mp4"

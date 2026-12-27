@@ -23,8 +23,8 @@ longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/batagor-sanjaya-rasa/20261015_102523.webp"
     alt: "Dokumentasi Batagor Sanjaya Rasa (1)"
-    width: 512
-    height: 512
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

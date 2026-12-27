@@ -23,13 +23,13 @@ longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/sekoteng-bangkok/20261108_190325.webp"
     alt: "Dokumentasi Sekoteng Bangkok (1)"
-    width: 512
-    height: 512
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/sekoteng-bangkok/20261108_190603.webp"
     alt: "Dokumentasi Sekoteng Bangkok (2)"
-    width: 512
-    height: 512
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

@@ -23,68 +23,68 @@ longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_110433.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (1)"
-    width: 1024
-    height: 1024
+    width: 6120
+    height: 8160
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_110438.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (2)"
-    width: 1024
-    height: 1024
+    width: 6120
+    height: 8160
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_110444.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (3)"
-    width: 1024
-    height: 1024
+    width: 6120
+    height: 8160
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_110509.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (4)"
-    width: 1024
-    height: 1024
+    width: 6120
+    height: 8160
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_110515.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (5)"
-    width: 1024
-    height: 1024
+    width: 6120
+    height: 8160
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_110528.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (6)"
-    width: 512
-    height: 512
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_110602.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (7)"
-    width: 512
-    height: 512
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_110617.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (8)"
-    width: 512
-    height: 512
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_115312.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (9)"
-    width: 1024
-    height: 1024
+    width: 6120
+    height: 8160
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_115321.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (10)"
-    width: 512
-    height: 512
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_115338.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (11)"
-    width: 512
-    height: 512
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_115736.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (12)"
-    width: 512
-    height: 512
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/toko-kopi-lajeng/20260824_115801.webp"
     alt: "Dokumentasi Toko Kopi Lajeng (13)"
-    width: 1024
-    height: 1024
+    width: 8160
+    height: 6120
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false

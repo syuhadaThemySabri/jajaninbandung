@@ -37,11 +37,11 @@ Terakhir diperbarui: 2026-12-27
 - `src/pages/`: `index.astro`, `direktori.astro`, `cerita/index.astro`, `cerita/[slug].astro` (5 rute statis), `kategori/[id].astro` (9 rute statis), `tempat/[slug].astro` (otomatis terbit untuk listing `published`), `tentang.astro`, `sitemap.xml.ts`, `komponen.astro` (`noindex`), `404.astro`.
 - `public/`: `favicon.svg`, `robots.txt`, `.nojekyll`.
 - `dokumentasi/`: 85 folder khusus per tempat (`dokumentasi/<slug>/foto/` dan `dokumentasi/<slug>/review.md`); file mentah di `foto/` diabaikan `.gitignore`, sementara hasil optimasi (`npm run optimize:media`) disimpan di `public/images/places/`.
-- `scripts/`: `sprint0_build_inventory.py`, `sprint0_verify_inventory.py`, `sprint2_migrate_places.py`, `sprint2_verify_migration.mjs`, `export_maps_workbook.py`, `sync_from_excel.py`, `apply_resolved_areas.py`, `sync_place_folders.mjs`, `optimize_media.mjs`, `watch_place_folders.mjs`, `verify_places.mjs`, `sprint7_audit.mjs`.
+- `scripts/`: `sprint0_build_inventory.py`, `sprint0_verify_inventory.py`, `sprint2_migrate_places.py`, `sprint2_verify_migration.mjs`, `export_maps_workbook.py`, `sync_from_excel.py`, `apply_resolved_areas.py`, `sync_place_folders.mjs`, `optimize_media.py`, `watch_place_folders.mjs`, `verify_places.mjs`, `sprint7_audit.mjs`.
 - `docs/`: `PROJECT_PLAN.md`, `DESIGN.md`, `DATA_AUDIT.md`, `OPEN_QUESTIONS.md`.
 
 ## Fakta terverifikasi
-- `npm run optimize:media` -> 88 foto WebP + 5 video MP4 pada 14 tempat (`755.75 MB -> 28.72 MB`, hemat `96.2%`).
+- `npm run optimize:media` -> 88 foto WebP resolusi penuh utuh (`Pillow + pillow-heif`, 0 crop) + 5 video MP4 pada 14 tempat (`755.75 MB -> 125.16 MB`, hemat `83.4%`).
 - `npm run verify:places` -> OK (85 file valid: 85 published, 0 needs_review, 82 URL Google Maps unik).
 - `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints` (34 file); membangun **105 halaman HTML** + `/sitemap.xml`.
 - `npm run audit:site` -> `Audit Sprint 7 OK`: **105 halaman HTML valid**, **3.288 tautan/aset internal utuh**, 103 URL di `sitemap.xml`, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link.

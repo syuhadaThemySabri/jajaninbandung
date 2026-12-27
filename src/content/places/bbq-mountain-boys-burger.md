@@ -23,18 +23,18 @@ longReviewStatus: "none"
 photos:
   - src: "/jajaninbandung/images/places/bbq-mountain-boys-burger/20250821_165000.webp"
     alt: "Dokumentasi BBQ Mountain Boys Burger (1)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/bbq-mountain-boys-burger/20250821_165012.webp"
     alt: "Dokumentasi BBQ Mountain Boys Burger (2)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
   - src: "/jajaninbandung/images/places/bbq-mountain-boys-burger/20250821_171451.webp"
     alt: "Dokumentasi BBQ Mountain Boys Burger (3)"
-    width: 1200
-    height: 1600
+    width: 3060
+    height: 4080
     attribution: "Dokumentasi pribadi"
 videos: []
 featured: false
