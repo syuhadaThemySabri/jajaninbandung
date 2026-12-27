@@ -20,7 +20,23 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/yamin-restorja-ciujung/20260723_133405.webp"
+    alt: "Dokumentasi Yamin Restorja Ciujung (1)"
+    width: 4080
+    height: 3060
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/yamin-restorja-ciujung/20260723_133410.webp"
+    alt: "Dokumentasi Yamin Restorja Ciujung (2)"
+    width: 4080
+    height: 3060
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/yamin-restorja-ciujung/20260723_133415.webp"
+    alt: "Dokumentasi Yamin Restorja Ciujung (3)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

@@ -30,7 +30,7 @@ Terakhir diperbarui: 2026-12-27
 - `astro.config.mjs`, `package.json`, `package-lock.json`, `tsconfig.json`, `.github/workflows/deploy.yml`.
 - `src/content.config.ts`: definisi koleksi `places` dan `stories`.
 - `src/data/`: `site.ts`, `categories.ts`, `tags.ts`, `schemas.ts`, `validatePlaces.ts`.
-- `src/content/places/`: 85 file Markdown (`<id>.md`): **85 `published`** (**82 `verified`** dengan titik Google Maps + `addressText` sesuai `D-023`, dan **3 `unverified`** dengan pengecualian `allowPublishWithoutMaps: true` sesuai `D-024`), tersebar di **19 area populer**, 14 tempat memuat galeri foto/video teroptimasi (`public/images/places/`).
+- `src/content/places/`: 85 file Markdown (`<id>.md`): **85 `published`** (**82 `verified`** dengan titik Google Maps + `addressText` sesuai `D-023`, dan **3 `unverified`** dengan pengecualian `allowPublishWithoutMaps: true` sesuai `D-024`), tersebar di **19 area populer**, **28 tempat** memuat galeri foto/video teroptimasi (`public/images/places/`).
 - `src/content/stories/`: 5 artikel cerita panjang (`mie-123.md`, `bakmi-aseu.md`, `tsukamie-noodle-bar.md`, `mie-baso-pangsit-miskam.md`, `mie-baso-bintang-avon.md`) berstatus `published`.
 - `src/components/`: `SiteHeader.astro`, `SiteFooter.astro`, `TagBadge.astro`, `LocationMeta.astro`, `VerdictStrip.astro`, `PlaceCard.astro`, `CategoryCard.astro`, `SearchFilterBar.astro`, `StateNotice.astro`.
 - `src/layouts/BaseLayout.astro`, `src/styles/global.css`.
@@ -41,7 +41,7 @@ Terakhir diperbarui: 2026-12-27
 - `docs/`: `PROJECT_PLAN.md`, `DESIGN.md`, `DATA_AUDIT.md`, `OPEN_QUESTIONS.md`.
 
 ## Fakta terverifikasi
-- `npm run optimize:media` -> 88 foto WebP resolusi penuh utuh (`Pillow + pillow-heif`, 0 crop) + 5 video MP4 pada 14 tempat (`755.75 MB -> 125.16 MB`, hemat `83.4%`).
+- `npm run optimize:media` -> 142 foto WebP resolusi penuh utuh (`Pillow + pillow-heif`, 0 crop) + 7 video MP4 pada 28 tempat (`1181.75 MB -> 259.56 MB`, hemat `78.0%`).
 - `npm run verify:places` -> OK (85 file valid: 85 published, 0 needs_review, 82 URL Google Maps unik).
 - `npm run build` (`astro check && astro build`) -> `0 errors, 0 warnings, 0 hints` (34 file); membangun **105 halaman HTML** + `/sitemap.xml`.
 - `npm run audit:site` -> `Audit Sprint 7 OK`: **105 halaman HTML valid**, **3.288 tautan/aset internal utuh**, 103 URL di `sitemap.xml`, `robots.txt` & `.nojekyll` tersedia, 0 em dash, 0 broken link.

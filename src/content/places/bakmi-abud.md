@@ -20,7 +20,18 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/bakmi-abud/20261018_115501.webp"
+    alt: "Dokumentasi Bakmi Abud (1)"
+    width: 4080
+    height: 3060
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/bakmi-abud/20261018_115508.webp"
+    alt: "Dokumentasi Bakmi Abud (2)"
+    width: 4080
+    height: 3060
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

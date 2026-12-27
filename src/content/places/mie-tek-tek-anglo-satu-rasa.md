@@ -20,7 +20,38 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/mie-tek-tek-anglo-satu-rasa/20261122_183642.webp"
+    alt: "Dokumentasi Mie Tek-tek Anglo Satu Rasa (1)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-tek-tek-anglo-satu-rasa/20261122_183650.webp"
+    alt: "Dokumentasi Mie Tek-tek Anglo Satu Rasa (2)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-tek-tek-anglo-satu-rasa/20261122_185759.webp"
+    alt: "Dokumentasi Mie Tek-tek Anglo Satu Rasa (3)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-tek-tek-anglo-satu-rasa/20261122_185809.webp"
+    alt: "Dokumentasi Mie Tek-tek Anglo Satu Rasa (4)"
+    width: 6120
+    height: 8160
+    attribution: "Dokumentasi pribadi"
+videos:
+  - src: "/jajaninbandung/images/places/mie-tek-tek-anglo-satu-rasa/20261122_183707.mp4"
+    title: "Video dokumentasi Mie Tek-tek Anglo Satu Rasa (1)"
+    width: 2160
+    height: 3840
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-tek-tek-anglo-satu-rasa/20261122_185813.mp4"
+    title: "Video dokumentasi Mie Tek-tek Anglo Satu Rasa (2)"
+    width: 2160
+    height: 3840
+    attribution: "Dokumentasi pribadi"
 featured: false
 contentStatus: "published"
 sourceTrace:

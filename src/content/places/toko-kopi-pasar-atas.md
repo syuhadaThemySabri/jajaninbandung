@@ -19,7 +19,33 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/toko-kopi-pasar-atas/20260612_141207.webp"
+    alt: "Dokumentasi Toko Kopi Pasar Atas (1)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/toko-kopi-pasar-atas/20260612_141400.webp"
+    alt: "Dokumentasi Toko Kopi Pasar Atas (2)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/toko-kopi-pasar-atas/20260612_141716.webp"
+    alt: "Dokumentasi Toko Kopi Pasar Atas (3)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/toko-kopi-pasar-atas/20260612_141726.webp"
+    alt: "Dokumentasi Toko Kopi Pasar Atas (4)"
+    width: 6120
+    height: 8160
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/toko-kopi-pasar-atas/20260612_141801.webp"
+    alt: "Dokumentasi Toko Kopi Pasar Atas (5)"
+    width: 8160
+    height: 6120
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

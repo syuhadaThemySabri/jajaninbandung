@@ -20,7 +20,18 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/pho-babah/20261117_163830.webp"
+    alt: "Dokumentasi Pho Babah (1)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/pho-babah/20261117_163834.webp"
+    alt: "Dokumentasi Pho Babah (2)"
+    width: 4080
+    height: 3060
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

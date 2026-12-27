@@ -20,7 +20,53 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/kame-bakehouse/20261120_154101.webp"
+    alt: "Dokumentasi Kame Bakehouse (1)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kame-bakehouse/20261120_154104.webp"
+    alt: "Dokumentasi Kame Bakehouse (2)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kame-bakehouse/20261120_154110.webp"
+    alt: "Dokumentasi Kame Bakehouse (3)"
+    width: 4080
+    height: 3060
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kame-bakehouse/20261120_154730.webp"
+    alt: "Dokumentasi Kame Bakehouse (4)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kame-bakehouse/20261120_154732.webp"
+    alt: "Dokumentasi Kame Bakehouse (5)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kame-bakehouse/20261120_154735.webp"
+    alt: "Dokumentasi Kame Bakehouse (6)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kame-bakehouse/20261120_154740.webp"
+    alt: "Dokumentasi Kame Bakehouse (7)"
+    width: 4080
+    height: 3060
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kame-bakehouse/20261120_154804.webp"
+    alt: "Dokumentasi Kame Bakehouse (8)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/kame-bakehouse/20261120_154808.webp"
+    alt: "Dokumentasi Kame Bakehouse (9)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

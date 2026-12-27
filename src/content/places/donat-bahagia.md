@@ -20,7 +20,23 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/donat-bahagia/20260723_141717.webp"
+    alt: "Dokumentasi Donat Bahagia (1)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/donat-bahagia/20260723_141729.webp"
+    alt: "Dokumentasi Donat Bahagia (2)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/donat-bahagia/20260723_141735.webp"
+    alt: "Dokumentasi Donat Bahagia (3)"
+    width: 6120
+    height: 8160
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

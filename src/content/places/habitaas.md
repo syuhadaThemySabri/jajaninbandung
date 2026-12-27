@@ -20,7 +20,23 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/habitaas/20260616_164457.webp"
+    alt: "Dokumentasi Habitaas (1)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/habitaas/20260616_164503.webp"
+    alt: "Dokumentasi Habitaas (2)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/habitaas/20260616_164512.webp"
+    alt: "Dokumentasi Habitaas (3)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

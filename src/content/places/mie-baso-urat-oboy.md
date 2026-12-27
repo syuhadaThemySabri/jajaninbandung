@@ -21,33 +21,43 @@ locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
 photos:
-  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115605.webp"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261031_124551.webp"
     alt: "Dokumentasi Mie Baso Urat Oboy (1)"
     width: 3060
     height: 4080
     attribution: "Dokumentasi pribadi"
-  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115610.webp"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261031_124605.webp"
     alt: "Dokumentasi Mie Baso Urat Oboy (2)"
     width: 3060
     height: 4080
     attribution: "Dokumentasi pribadi"
-  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115615.webp"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115605.webp"
     alt: "Dokumentasi Mie Baso Urat Oboy (3)"
     width: 3060
     height: 4080
     attribution: "Dokumentasi pribadi"
-  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115620.webp"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115610.webp"
     alt: "Dokumentasi Mie Baso Urat Oboy (4)"
     width: 3060
     height: 4080
     attribution: "Dokumentasi pribadi"
-  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_120812.webp"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115615.webp"
     alt: "Dokumentasi Mie Baso Urat Oboy (5)"
     width: 3060
     height: 4080
     attribution: "Dokumentasi pribadi"
-  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_120824.webp"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_115620.webp"
     alt: "Dokumentasi Mie Baso Urat Oboy (6)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_120812.webp"
+    alt: "Dokumentasi Mie Baso Urat Oboy (7)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/mie-baso-urat-oboy/20261227_120824.webp"
+    alt: "Dokumentasi Mie Baso Urat Oboy (8)"
     width: 3060
     height: 4080
     attribution: "Dokumentasi pribadi"

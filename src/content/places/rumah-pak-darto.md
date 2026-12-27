@@ -20,7 +20,23 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/rumah-pak-darto/20260906_174211.webp"
+    alt: "Dokumentasi Rumah Pak Darto (1)"
+    width: 6120
+    height: 8160
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/rumah-pak-darto/20260906_174217.webp"
+    alt: "Dokumentasi Rumah Pak Darto (2)"
+    width: 6120
+    height: 8160
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/rumah-pak-darto/20260906_174219.webp"
+    alt: "Dokumentasi Rumah Pak Darto (3)"
+    width: 6120
+    height: 8160
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

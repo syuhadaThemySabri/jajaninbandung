@@ -20,7 +20,28 @@ mapsLinks:
 locationStatus: "verified"
 visited: true
 longReviewStatus: "none"
-photos: []
+photos:
+  - src: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145759.webp"
+    alt: "Dokumentasi Caru Matcha Bar (1)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145800.webp"
+    alt: "Dokumentasi Caru Matcha Bar (2)"
+    width: 3060
+    height: 4080
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145809.webp"
+    alt: "Dokumentasi Caru Matcha Bar (3)"
+    width: 6120
+    height: 8160
+    attribution: "Dokumentasi pribadi"
+  - src: "/jajaninbandung/images/places/caru-matcha-bar/20250511_145810.webp"
+    alt: "Dokumentasi Caru Matcha Bar (4)"
+    width: 3464
+    height: 3463
+    attribution: "Dokumentasi pribadi"
+videos: []
 featured: false
 contentStatus: "published"
 sourceTrace:

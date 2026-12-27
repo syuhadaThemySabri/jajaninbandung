@@ -165,3 +165,9 @@ Aksi selesai:
 - Menambahkan dukungan `videos` di `src/data/schemas.ts` dan galeri foto & video di `src/pages/tempat/[slug].astro`, serta mengecualikan file mentah `dokumentasi/*/foto/*` (selain `.gitkeep`) di `.gitignore`.
 - Membangun dan menjalankan `scripts/optimize_media.mjs` (`npm run optimize:media`) memakai `ffmpeg`: mengonversi 88 foto mentah (`.heic`/`.jpg`) menjadi WebP tajam (maks 1600px, quality 84) dan 5 video `.mp4` menjadi H.264 MP4 HD (CRF 24, `+faststart`, AAC 96k), menyusutkan ukuran total dari **755.75 MB menjadi 28.72 MB (hemat 96.2%)** sekaligus mendaftarkannya otomatis ke 14 file tempat.
 - Menjalankan `npm run verify:places`, `npm run build`, dan `npm run audit:site` lalu commit & push ke `origin/main`.
+
+
+## 2026-12-27 (lanjutan): Pembaruan dokumentasi tambahan (total 142 foto + 7 video pada 28 tempat)
+Aksi selesai:
+- Mengoptimalkan 54 foto baru (resolusi penuh utuh WebP via `Pillow + pillow-heif`) dan 2 video baru (`mie-tek-tek-anglo-satu-rasa` via `ffmpeg`) sehingga total dokumentasi menjadi **142 foto + 7 video pada 28 tempat** (`1181.75 MB -> 259.56 MB`, hemat `78.0%`).
+- Memverifikasi `npm run verify:places`, `npm run build`, dan `npm run audit:site`, lalu commit & push ke `origin/main`.
